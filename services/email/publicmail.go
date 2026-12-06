@@ -2,8 +2,6 @@ package email
 
 import (
 	"context"
-	"fmt"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
@@ -47,8 +45,7 @@ func (s *Service) GetPublicMail(ctx context.Context, idList []uint32) (*email.Ge
 // fuzzy: 1-开启模糊搜索 0-获取全部公共邮箱
 // emailKeyword: 公共邮箱名称或邮箱地址(fuzzy=1时有效)
 func (s *Service) SearchPublicMail(ctx context.Context, fuzzy uint32, emailKeyword string) (*email.SearchPublicMailResponse, error) {
-	query := url.Values{}
-	query.Set("fuzzy", fmt.Sprintf("%d", fuzzy))
+	query := client.BuildQuery("fuzzy", fuzzy)
 	if emailKeyword != "" {
 		query.Set("email", emailKeyword)
 	}

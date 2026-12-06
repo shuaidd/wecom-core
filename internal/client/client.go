@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"time"
@@ -157,6 +158,18 @@ func (c *Client) AddAfterResponseInterceptor(interceptor AfterResponseIntercepto
 	return c
 }
 
+// refreshExpiredToken token 失效时刷新并记录日志（供重试逻辑调用）
+func (c *Client) refreshExpiredToken(ctx context.Context, agentKey string, errcode int) {
+	c.logger.Warn("Token expired, refreshing", withTraceID(ctx,
+		logger.F("errcode", errcode),
+		logger.F("agent_key", agentKey))...)
+	if refreshErr := c.tokenManager.RefreshTokenByAgent(ctx, agentKey); refreshErr != nil {
+		c.logger.Error("Failed to refresh token", withTraceID(ctx,
+			logger.F("error", refreshErr),
+			logger.F("agent_key", agentKey))...)
+	}
+}
+
 // Do 执行HTTP请求（带自动 token 和重试）
 func (c *Client) Do(ctx context.Context, req *Request) (*Response, error) {
 	var resp *Response
@@ -251,14 +264,7 @@ func (c *Client) Do(ctx context.Context, req *Request) (*Response, error) {
 
 				// 8. Token 失效，刷新后重试
 				if errors.IsTokenExpired(err) {
-					c.logger.Warn("Token expired, refreshing", withTraceID(ctx,
-						logger.F("errcode", resp.ErrCode),
-						logger.F("agent_key", agentKey))...)
-					if refreshErr := c.tokenManager.RefreshTokenByAgent(ctx, agentKey); refreshErr != nil {
-						c.logger.Error("Failed to refresh token", withTraceID(ctx,
-							logger.F("error", refreshErr),
-							logger.F("agent_key", agentKey))...)
-					}
+					c.refreshExpiredToken(ctx, agentKey, resp.ErrCode)
 				}
 
 			} else {
@@ -308,15 +314,9 @@ func (c *Client) Post(ctx context.Context, path string, body any) (*Response, er
 	return c.Do(ctx, req)
 }
 
-// DoAndUnmarshal 执行请求并自动解析响应到指定类型
-func DoAndUnmarshal[T common.Errcode](c *Client, ctx context.Context, req *Request) (*T, error) {
-	resp, err := c.Do(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-
+// decodeResponse 将响应体解码为 T。配置了自定义解码器时优先使用，否则用默认 JSON 解析。
+func decodeResponse[T common.Errcode](c *Client, resp *Response) (*T, error) {
 	var result T
-	// 使用自定义解码器（如果已配置），否则使用默认的 Response.Unmarshal
 	if c != nil && c.decoder != nil {
 		if err := c.decoder(resp.Body, &result); err != nil {
 			return nil, fmt.Errorf("failed to decode response body with custom decoder: %w", err)
@@ -326,8 +326,16 @@ func DoAndUnmarshal[T common.Errcode](c *Client, ctx context.Context, req *Reque
 			return nil, err
 		}
 	}
-
 	return &result, nil
+}
+
+// DoAndUnmarshal 执行请求并自动解析响应到指定类型
+func DoAndUnmarshal[T common.Errcode](c *Client, ctx context.Context, req *Request) (*T, error) {
+	resp, err := c.Do(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return decodeResponse[T](c, resp)
 }
 
 // GetAndUnmarshal 发送GET请求并自动解析响应
@@ -369,13 +377,7 @@ func PostMultipartAndUnmarshal[T common.Errcode](c *Client, ctx context.Context,
 	if err != nil {
 		return nil, err
 	}
-
-	var result T
-	if err := resp.Unmarshal(&result); err != nil {
-		return nil, err
-	}
-
-	return &result, nil
+	return decodeResponse[T](c, resp)
 }
 
 // PostMultipartAndUnmarshalWithQuery 发送带查询参数的multipart/form-data POST请求并自动解析响应
@@ -384,19 +386,7 @@ func PostMultipartAndUnmarshalWithQuery[T common.Errcode](c *Client, ctx context
 	if err != nil {
 		return nil, err
 	}
-
-	var result T
-	if c != nil && c.decoder != nil {
-		if err := c.decoder(resp.Body, &result); err != nil {
-			return nil, fmt.Errorf("failed to decode response body with custom decoder: %w", err)
-		}
-	} else {
-		if err := resp.Unmarshal(&result); err != nil {
-			return nil, err
-		}
-	}
-
-	return &result, nil
+	return decodeResponse[T](c, resp)
 }
 
 // GetMedia 下载媒体文件
@@ -414,11 +404,12 @@ func (c *Client) GetMedia(ctx context.Context, path string, query url.Values, he
 			return fmt.Errorf("failed to get access token: %w", err)
 		}
 
-		// 3. 添加 token 到查询参数
-		if query == nil {
-			query = url.Values{}
+		// 3. 添加 token 到查询参数（克隆后修改，不污染调用方传入的 map）
+		q := maps.Clone(query)
+		if q == nil {
+			q = url.Values{}
 		}
-		query.Set("access_token", token)
+		q.Set("access_token", token)
 
 		// 4. 构建完整URL
 		u, err := url.Parse(c.baseURL)
@@ -426,7 +417,7 @@ func (c *Client) GetMedia(ctx context.Context, path string, query url.Values, he
 			return fmt.Errorf("invalid base URL: %w", err)
 		}
 		u.Path = path
-		u.RawQuery = query.Encode()
+		u.RawQuery = q.Encode()
 
 		// 5. 创建HTTP请求
 		httpReq, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
@@ -474,14 +465,7 @@ func (c *Client) GetMedia(ctx context.Context, path string, query url.Values, he
 				// Token 失效，刷新后重试
 				apiErr := errors.New(errResp.ErrCode, errResp.ErrMsg)
 				if errors.IsTokenExpired(apiErr) {
-					c.logger.Warn("Token expired, refreshing", withTraceID(ctx,
-						logger.F("errcode", errResp.ErrCode),
-						logger.F("agent_key", agentKey))...)
-					if refreshErr := c.tokenManager.RefreshTokenByAgent(ctx, agentKey); refreshErr != nil {
-						c.logger.Error("Failed to refresh token", withTraceID(ctx,
-							logger.F("error", refreshErr),
-							logger.F("agent_key", agentKey))...)
-					}
+					c.refreshExpiredToken(ctx, agentKey, errResp.ErrCode)
 				}
 
 				return apiErr

@@ -2,8 +2,6 @@ package contact
 
 import (
 	"context"
-	"fmt"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
@@ -40,8 +38,7 @@ func (s *Service) UpdateTag(ctx context.Context, req *contact.UpdateTagRequest) 
 // DeleteTag 删除标签
 // 文档: https://developer.work.weixin.qq.com/document/path/90212
 func (s *Service) DeleteTag(ctx context.Context, tagID int) error {
-	query := url.Values{}
-	query.Set("tagid", fmt.Sprintf("%d", tagID))
+	query := client.BuildQuery("tagid", tagID)
 
 	_, err := client.GetAndUnmarshal[contact.DeleteTagResponse](s.client, ctx, tagDeleteURL, query)
 	return err
@@ -61,8 +58,7 @@ func (s *Service) ListTags(ctx context.Context) ([]contact.Tag, error) {
 // GetTag 获取标签成员
 // 文档: https://developer.work.weixin.qq.com/document/path/90213
 func (s *Service) GetTag(ctx context.Context, tagID int) (*contact.GetTagResponse, error) {
-	query := url.Values{}
-	query.Set("tagid", fmt.Sprintf("%d", tagID))
+	query := client.BuildQuery("tagid", tagID)
 
 	return client.GetAndUnmarshal[contact.GetTagResponse](s.client, ctx, tagGetURL, query)
 }

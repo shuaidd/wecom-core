@@ -2,7 +2,6 @@ package externalcontact
 
 import (
 	"context"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/common"
@@ -37,8 +36,7 @@ func (s *Service) AddMomentTask(ctx context.Context, req *externalcontact.AddMom
 // 由于发表任务的创建是异步执行的，应用需要再调用该接口以获取创建的结果
 // 文档: https://developer.work.weixin.qq.com/document/path/95094
 func (s *Service) GetMomentTaskResult(ctx context.Context, jobID string) (*externalcontact.GetMomentTaskResultResponse, error) {
-	params := url.Values{}
-	params.Set("jobid", jobID)
+	params := client.BuildQuery("jobid", jobID)
 	return client.GetAndUnmarshal[externalcontact.GetMomentTaskResultResponse](s.client, ctx, externalcontactGetMomentTaskResultURL, params)
 }
 

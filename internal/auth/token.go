@@ -143,29 +143,13 @@ func (tm *TokenManager) GetTokenByAgent(ctx context.Context, agentKey string) (s
 		return token, nil
 	}
 
-	// 4. 调用 API 获取 token
+	// 4. 调用 API 获取并写入缓存
 	tm.logger.Info("Fetching new token from API",
 		logger.F("agent_key", agentKey))
-	token, expiresIn, err := tm.fetchTokenFromAPI(ctx, secret)
+	token, _, err = tm.fetchAndStore(ctx, agentKey, secret)
 	if err != nil {
-		tm.logger.Error("Failed to fetch token",
-			logger.F("agent_key", agentKey),
-			logger.F("error", err))
 		return "", err
 	}
-
-	// 5. 缓存 token（提前 5 分钟过期）
-	expireAt = time.Now().Add(time.Duration(expiresIn-TokenExpireOffset) * time.Second)
-	if err := tm.cache.Set(ctx, cacheKey, token, expireAt); err != nil {
-		tm.logger.Warn("Failed to cache token",
-			logger.F("agent_key", agentKey),
-			logger.F("error", err))
-	}
-
-	tm.logger.Info("Token refreshed successfully",
-		logger.F("agent_key", agentKey),
-		logger.F("expires_in", expiresIn),
-		logger.F("expire_at", expireAt))
 
 	return token, nil
 }
@@ -190,28 +174,34 @@ func (tm *TokenManager) RefreshTokenByAgent(ctx context.Context, agentKey string
 	tm.logger.Info("Force refreshing token",
 		logger.F("agent_key", agentKey))
 
+	_, _, err := tm.fetchAndStore(ctx, agentKey, secret)
+	return err
+}
+
+// fetchAndStore 从 API 获取 token 并写入缓存（GetTokenByAgent 与 RefreshTokenByAgent 共用）
+func (tm *TokenManager) fetchAndStore(ctx context.Context, agentKey, secret string) (token string, expireAt time.Time, err error) {
 	token, expiresIn, err := tm.fetchTokenFromAPI(ctx, secret)
 	if err != nil {
-		tm.logger.Error("Failed to refresh token",
+		tm.logger.Error("Failed to fetch token",
 			logger.F("agent_key", agentKey),
 			logger.F("error", err))
-		return err
+		return "", time.Time{}, err
 	}
 
-	cacheKey := tm.cacheKey(agentKey)
-	expireAt := time.Now().Add(time.Duration(expiresIn-TokenExpireOffset) * time.Second)
-	if err := tm.cache.Set(ctx, cacheKey, token, expireAt); err != nil {
-		tm.logger.Warn("Failed to cache refreshed token",
+	// 提前 5 分钟过期
+	expireAt = time.Now().Add(time.Duration(expiresIn-TokenExpireOffset) * time.Second)
+	if err := tm.cache.Set(ctx, tm.cacheKey(agentKey), token, expireAt); err != nil {
+		tm.logger.Warn("Failed to cache token",
 			logger.F("agent_key", agentKey),
 			logger.F("error", err))
 	}
 
-	tm.logger.Info("Token force refreshed successfully",
+	tm.logger.Info("Token refreshed successfully",
 		logger.F("agent_key", agentKey),
 		logger.F("expires_in", expiresIn),
 		logger.F("expire_at", expireAt))
 
-	return nil
+	return token, expireAt, nil
 }
 
 // getAgentSecret 获取应用的 secret

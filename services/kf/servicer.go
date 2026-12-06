@@ -2,7 +2,6 @@ package kf
 
 import (
 	"context"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
@@ -32,7 +31,6 @@ func (s *Service) DeleteServicer(ctx context.Context, req *kf.DeleteServicerRequ
 // 获取某个客服账号的接待人员列表
 // 文档: https://developer.work.weixin.qq.com/document/path/94645
 func (s *Service) ListServicer(ctx context.Context, req *kf.ListServicerRequest) (*kf.ListServicerResponse, error) {
-	params := url.Values{}
-	params.Set("open_kfid", req.OpenKfID)
+	params := client.BuildQuery("open_kfid", req.OpenKfID)
 	return client.GetAndUnmarshal[kf.ListServicerResponse](s.client, ctx, servicerListURL, params)
 }

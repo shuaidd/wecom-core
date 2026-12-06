@@ -2,7 +2,6 @@ package contact
 
 import (
 	"context"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
@@ -63,8 +62,7 @@ func (s *Service) ExportTagUser(ctx context.Context, req *contact.ExportTagUserR
 // GetExportResult 获取导出结果
 // 文档: https://developer.work.weixin.qq.com/document/path/94854
 func (s *Service) GetExportResult(ctx context.Context, jobID string) (*contact.GetExportResultResponse, error) {
-	query := url.Values{}
-	query.Set("jobid", jobID)
+	query := client.BuildQuery("jobid", jobID)
 
 	return client.GetAndUnmarshal[contact.GetExportResultResponse](s.client, ctx, exportGetResultURL, query)
 }

@@ -2,7 +2,6 @@ package living
 
 import (
 	"context"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/common"
@@ -79,8 +78,7 @@ func (s *Service) GetWatchStat(ctx context.Context, req *living.GetWatchStatRequ
 // GetLivingInfo 获取直播详情（GET 接口，使用 query 参数）
 // 文档: docs/获取直播详情.md
 func (s *Service) GetLivingInfo(ctx context.Context, livingID string) (*living.GetLivingInfoResponse, error) {
-	q := url.Values{}
-	q.Set("livingid", livingID)
+	q := client.BuildQuery("livingid", livingID)
 	return client.GetAndUnmarshal[living.GetLivingInfoResponse](s.client, ctx, livingGetLivingInfoURL, q)
 }
 

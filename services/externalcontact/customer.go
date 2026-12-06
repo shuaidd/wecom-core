@@ -2,7 +2,6 @@ package externalcontact
 
 import (
 	"context"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/common"
@@ -20,8 +19,7 @@ const (
 // 企业可通过此接口获取指定成员添加的客户列表
 // 文档: https://developer.work.weixin.qq.com/document/path/92113
 func (s *Service) ListExternalContact(ctx context.Context, userID string) (*externalcontact.ListExternalContactResponse, error) {
-	params := url.Values{}
-	params.Set("userid", userID)
+	params := client.BuildQuery("userid", userID)
 	return client.GetAndUnmarshal[externalcontact.ListExternalContactResponse](s.client, ctx, externalcontactListURL, params)
 }
 
@@ -29,8 +27,7 @@ func (s *Service) ListExternalContact(ctx context.Context, userID string) (*exte
 // 企业可通过此接口，根据外部联系人的userid，拉取客户详情
 // 文档: https://developer.work.weixin.qq.com/document/path/92114
 func (s *Service) GetExternalContact(ctx context.Context, externalUserID string, cursor string) (*externalcontact.GetExternalContactResponse, error) {
-	params := url.Values{}
-	params.Set("external_userid", externalUserID)
+	params := client.BuildQuery("external_userid", externalUserID)
 	if cursor != "" {
 		params.Set("cursor", cursor)
 	}

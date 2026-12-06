@@ -2,7 +2,6 @@ package message
 
 import (
 	"context"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/common"
@@ -25,8 +24,7 @@ func (s *Service) SendAppChat(ctx context.Context, req *message.AppChatSendReque
 // GetAppChat 获取群聊会话
 // 文档: https://developer.work.weixin.qq.com/document/path/90247
 func (s *Service) GetAppChat(ctx context.Context, chatID string) (*message.GetAppChatResponse, error) {
-	query := url.Values{}
-	query.Set("chatid", chatID)
+	query := client.BuildQuery("chatid", chatID)
 	return client.GetAndUnmarshal[message.GetAppChatResponse](s.client, ctx, appchatGetURL, query)
 }
 

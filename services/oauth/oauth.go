@@ -3,7 +3,6 @@ package oauth
 import (
 	"context"
 	"fmt"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/oauth"
@@ -46,11 +45,7 @@ func (s *Service) BuildAuthorizeURL(params oauth.BuildAuthorizeURLParams) (strin
 	}
 
 	// 构造URL参数
-	query := url.Values{}
-	query.Set("appid", params.CorpID)
-	query.Set("redirect_uri", params.RedirectURI)
-	query.Set("response_type", "code")
-	query.Set("scope", string(params.Scope))
+	query := client.BuildQuery("appid", params.CorpID, "redirect_uri", params.RedirectURI, "response_type", "code", "scope", string(params.Scope))
 	if params.State != "" {
 		query.Set("state", params.State)
 	}
@@ -70,8 +65,7 @@ func (s *Service) GetUserInfo(ctx context.Context, code string) (*oauth.GetUserI
 		return nil, fmt.Errorf("code is required")
 	}
 
-	query := url.Values{}
-	query.Set("code", code)
+	query := client.BuildQuery("code", code)
 
 	return client.GetAndUnmarshal[oauth.GetUserInfoResponse](
 		s.client,

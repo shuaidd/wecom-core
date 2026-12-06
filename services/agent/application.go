@@ -2,8 +2,6 @@ package agent
 
 import (
 	"context"
-	"fmt"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/agent"
@@ -17,8 +15,7 @@ const (
 
 // Get 获取指定的应用详情
 func (s *Service) Get(ctx context.Context, agentID int) (*agent.GetAgentResponse, error) {
-	query := url.Values{}
-	query.Set("agentid", fmt.Sprintf("%d", agentID))
+	query := client.BuildQuery("agentid", agentID)
 
 	return client.GetAndUnmarshal[agent.GetAgentResponse](s.client, ctx, agentGetURL, query)
 }

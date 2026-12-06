@@ -39,8 +39,7 @@ func (s *Service) UpdateDepartment(ctx context.Context, req *contact.UpdateDepar
 // DeleteDepartment 删除部门
 // 文档: https://developer.work.weixin.qq.com/document/path/90207
 func (s *Service) DeleteDepartment(ctx context.Context, id int) error {
-	query := url.Values{}
-	query.Set("id", fmt.Sprintf("%d", id))
+	query := client.BuildQuery("id", id)
 
 	_, err := client.GetAndUnmarshal[contact.DeleteDepartmentResponse](s.client, ctx, departmentDeleteURL, query)
 	return err
@@ -66,8 +65,7 @@ func (s *Service) ListDepartments(ctx context.Context, id int) ([]contact.Depart
 // GetDepartment 获取单个部门详情
 // 文档: https://developer.work.weixin.qq.com/document/path/95351
 func (s *Service) GetDepartment(ctx context.Context, id int) (*contact.Department, error) {
-	query := url.Values{}
-	query.Set("id", fmt.Sprintf("%d", id))
+	query := client.BuildQuery("id", id)
 
 	result, err := client.GetAndUnmarshal[contact.GetDepartmentResponse](s.client, ctx, departmentGetURL, query)
 	if err != nil {

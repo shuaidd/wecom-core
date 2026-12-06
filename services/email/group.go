@@ -2,8 +2,6 @@ package email
 
 import (
 	"context"
-	"fmt"
-	"net/url"
 
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
@@ -30,8 +28,7 @@ func (s *Service) CreateGroup(ctx context.Context, req *email.CreateGroupRequest
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95839
 func (s *Service) GetGroup(ctx context.Context, groupID string) (*email.GetGroupResponse, error) {
-	query := url.Values{}
-	query.Set("groupid", groupID)
+	query := client.BuildQuery("groupid", groupID)
 	return client.GetAndUnmarshal[email.GetGroupResponse](s.client, ctx, groupGetURL, query)
 }
 
@@ -49,8 +46,7 @@ func (s *Service) UpdateGroup(ctx context.Context, req *email.UpdateGroupRequest
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95841
 func (s *Service) SearchGroup(ctx context.Context, fuzzy uint32, groupID string) (*email.SearchGroupResponse, error) {
-	query := url.Values{}
-	query.Set("fuzzy", fmt.Sprintf("%d", fuzzy))
+	query := client.BuildQuery("fuzzy", fuzzy)
 	if groupID != "" {
 		query.Set("groupid", groupID)
 	}
