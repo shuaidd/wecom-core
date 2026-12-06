@@ -6,10 +6,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/security"
 )
+
 const (
 	EcurityVipBatchAddJobResultURL = "/cgi-bin/security/vip/batch_add_job_result"
 	EcurityVipBatchDelJobResultURL = "/cgi-bin/security/vip/batch_del_job_result"
-	EcurityVipListURL = "/cgi-bin/security/vip/list"
+	EcurityVipListURL              = "/cgi-bin/security/vip/list"
 	EcurityVipSubmitBatchAddJobURL = "/cgi-bin/security/vip/submit_batch_add_job"
 	EcurityVipSubmitBatchDelJobURL = "/cgi-bin/security/vip/submit_batch_del_job"
 )

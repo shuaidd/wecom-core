@@ -7,12 +7,13 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactAddProductAlbumURL = "/cgi-bin/externalcontact/add_product_album"
-	XternalcontactDeleteProductAlbumURL = "/cgi-bin/externalcontact/delete_product_album"
+	XternalcontactAddProductAlbumURL     = "/cgi-bin/externalcontact/add_product_album"
+	XternalcontactDeleteProductAlbumURL  = "/cgi-bin/externalcontact/delete_product_album"
 	XternalcontactGetProductAlbumListURL = "/cgi-bin/externalcontact/get_product_album_list"
-	XternalcontactGetProductAlbumURL = "/cgi-bin/externalcontact/get_product_album"
-	XternalcontactUpdateProductAlbumURL = "/cgi-bin/externalcontact/update_product_album"
+	XternalcontactGetProductAlbumURL     = "/cgi-bin/externalcontact/get_product_album"
+	XternalcontactUpdateProductAlbumURL  = "/cgi-bin/externalcontact/update_product_album"
 )
 
 // AddProductAlbum 创建商品图册

@@ -7,22 +7,23 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/meeting"
 )
+
 const (
-	EetingAdvancedLayoutAddURL = "/cgi-bin/meeting/advanced_layout/add"
-	EetingAdvancedLayoutApplyURL = "/cgi-bin/meeting/advanced_layout/apply"
-	EetingAdvancedLayoutBatchDeleteURL = "/cgi-bin/meeting/advanced_layout/batch_delete"
+	EetingAdvancedLayoutAddURL           = "/cgi-bin/meeting/advanced_layout/add"
+	EetingAdvancedLayoutApplyURL         = "/cgi-bin/meeting/advanced_layout/apply"
+	EetingAdvancedLayoutBatchDeleteURL   = "/cgi-bin/meeting/advanced_layout/batch_delete"
 	EetingAdvancedLayoutGetUserLayoutURL = "/cgi-bin/meeting/advanced_layout/get_user_layout"
-	EetingAdvancedLayoutListURL = "/cgi-bin/meeting/advanced_layout/list"
-	EetingAdvancedLayoutUpdateURL = "/cgi-bin/meeting/advanced_layout/update"
-	EetingLayoutAddBackgroundURL = "/cgi-bin/meeting/layout/add_background"
-	EetingLayoutAddURL = "/cgi-bin/meeting/layout/add"
+	EetingAdvancedLayoutListURL          = "/cgi-bin/meeting/advanced_layout/list"
+	EetingAdvancedLayoutUpdateURL        = "/cgi-bin/meeting/advanced_layout/update"
+	EetingLayoutAddBackgroundURL         = "/cgi-bin/meeting/layout/add_background"
+	EetingLayoutAddURL                   = "/cgi-bin/meeting/layout/add"
 	EetingLayoutBatchDeleteBackgroundURL = "/cgi-bin/meeting/layout/batch_delete_background"
-	EetingLayoutDeleteBackgroundURL = "/cgi-bin/meeting/layout/delete_background"
-	EetingLayoutListBackgroundURL = "/cgi-bin/meeting/layout/list_background"
-	EetingLayoutListTemplateURL = "/cgi-bin/meeting/layout/list_template"
-	EetingLayoutSetDefaultBackgroundURL = "/cgi-bin/meeting/layout/set_default_background"
-	EetingLayoutSetDefaultURL = "/cgi-bin/meeting/layout/set_default"
-	EetingLayoutUpdateURL = "/cgi-bin/meeting/layout/update"
+	EetingLayoutDeleteBackgroundURL      = "/cgi-bin/meeting/layout/delete_background"
+	EetingLayoutListBackgroundURL        = "/cgi-bin/meeting/layout/list_background"
+	EetingLayoutListTemplateURL          = "/cgi-bin/meeting/layout/list_template"
+	EetingLayoutSetDefaultBackgroundURL  = "/cgi-bin/meeting/layout/set_default_background"
+	EetingLayoutSetDefaultURL            = "/cgi-bin/meeting/layout/set_default"
+	EetingLayoutUpdateURL                = "/cgi-bin/meeting/layout/update"
 )
 
 // ==================== 布局管理相关接口 ====================

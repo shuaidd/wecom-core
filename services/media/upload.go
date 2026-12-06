@@ -13,9 +13,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/media"
 )
+
 const (
 	EdiaGetUploadByUrlResultURL = "/cgi-bin/media/get_upload_by_url_result"
-	EdiaUploadByUrlURL = "/cgi-bin/media/upload_by_url"
+	EdiaUploadByUrlURL          = "/cgi-bin/media/upload_by_url"
 )
 
 // UploadImage 上传图片

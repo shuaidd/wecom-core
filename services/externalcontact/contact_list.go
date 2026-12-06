@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
 	XternalcontactContactListURL = "/cgi-bin/externalcontact/contact_list"
 )

@@ -7,15 +7,16 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/meeting"
 )
+
 const (
-	EetingPollCreateThemeURL = "/cgi-bin/meeting/poll/create_theme"
-	EetingPollDeleteURL = "/cgi-bin/meeting/poll/delete"
-	EetingPollFinishURL = "/cgi-bin/meeting/poll/finish"
+	EetingPollCreateThemeURL   = "/cgi-bin/meeting/poll/create_theme"
+	EetingPollDeleteURL        = "/cgi-bin/meeting/poll/delete"
+	EetingPollFinishURL        = "/cgi-bin/meeting/poll/finish"
 	EetingPollGetPollDetailURL = "/cgi-bin/meeting/poll/get_poll_detail"
-	EetingPollGetPollListURL = "/cgi-bin/meeting/poll/get_poll_list"
-	EetingPollGetThemeInfoURL = "/cgi-bin/meeting/poll/get_theme_info"
-	EetingPollStartURL = "/cgi-bin/meeting/poll/start"
-	EetingPollUpdateThemeURL = "/cgi-bin/meeting/poll/update_theme"
+	EetingPollGetPollListURL   = "/cgi-bin/meeting/poll/get_poll_list"
+	EetingPollGetThemeInfoURL  = "/cgi-bin/meeting/poll/get_theme_info"
+	EetingPollStartURL         = "/cgi-bin/meeting/poll/start"
+	EetingPollUpdateThemeURL   = "/cgi-bin/meeting/poll/update_theme"
 )
 
 // CreatePollTheme 创建会议投票主题

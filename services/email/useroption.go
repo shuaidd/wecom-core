@@ -6,8 +6,9 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
 )
+
 const (
-	XmailUseroptionGetURL = "/cgi-bin/exmail/useroption/get"
+	XmailUseroptionGetURL    = "/cgi-bin/exmail/useroption/get"
 	XmailUseroptionUpdateURL = "/cgi-bin/exmail/useroption/update"
 )
 

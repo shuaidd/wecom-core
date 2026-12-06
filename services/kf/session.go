@@ -6,8 +6,9 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
-	FServiceStateGetURL = "/cgi-bin/kf/service_state/get"
+	FServiceStateGetURL   = "/cgi-bin/kf/service_state/get"
 	FServiceStateTransURL = "/cgi-bin/kf/service_state/trans"
 )
 

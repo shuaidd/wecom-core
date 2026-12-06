@@ -7,9 +7,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
-	FServicerAddURL = "/cgi-bin/kf/servicer/add"
-	FServicerDelURL = "/cgi-bin/kf/servicer/del"
+	FServicerAddURL  = "/cgi-bin/kf/servicer/add"
+	FServicerDelURL  = "/cgi-bin/kf/servicer/del"
 	FServicerListURL = "/cgi-bin/kf/servicer/list"
 )
 

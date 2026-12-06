@@ -6,8 +6,9 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
-	FGetCorpStatisticURL = "/cgi-bin/kf/get_corp_statistic"
+	FGetCorpStatisticURL     = "/cgi-bin/kf/get_corp_statistic"
 	FGetServicerStatisticURL = "/cgi-bin/kf/get_servicer_statistic"
 )
 

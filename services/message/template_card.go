@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/message"
 )
+
 const (
 	EssageUpdateTemplateCardURL = "/cgi-bin/message/update_template_card"
 )

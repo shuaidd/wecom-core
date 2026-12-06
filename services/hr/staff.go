@@ -6,8 +6,9 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/hr"
 )
+
 const (
-	RGetStaffInfoURL = "/cgi-bin/hr/get_staff_info"
+	RGetStaffInfoURL    = "/cgi-bin/hr/get_staff_info"
 	RUpdateStaffInfoURL = "/cgi-bin/hr/update_staff_info"
 )
 

@@ -21,5 +21,21 @@ jobs:
       with:
         go-version: '1.23'
 
+    - name: Verify gofmt
+      run: |
+        unformatted=$(gofmt -l .)
+        if [ -n "$unformatted" ]; then
+          echo "以下文件未通过 gofmt 格式化:"
+          echo "$unformatted"
+          exit 1
+        fi
+
+    - name: Vet
+      run: go vet ./...
+
     - name: Build
       run: go build -v ./...
+
+    # tests/ 是需要真实凭证的集成测试，CI 中跳过
+    - name: Test
+      run: go test $(go list ./... | grep -v '/tests$') -v

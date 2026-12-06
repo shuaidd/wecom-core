@@ -6,9 +6,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
 	FSendMsgOnEventURL = "/cgi-bin/kf/send_msg_on_event"
-	FSendMsgURL = "/cgi-bin/kf/send_msg"
+	FSendMsgURL        = "/cgi-bin/kf/send_msg"
 )
 
 // SendMsg 发送消息

@@ -6,9 +6,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/ip"
 )
+
 const (
 	EtApiDomainIpURL = "/cgi-bin/get_api_domain_ip"
-	EtcallbackipURL = "/cgi-bin/getcallbackip"
+	EtcallbackipURL  = "/cgi-bin/getcallbackip"
 )
 
 // Service IP相关服务

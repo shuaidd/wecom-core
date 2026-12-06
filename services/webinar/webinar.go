@@ -7,18 +7,19 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/webinar"
 )
+
 const (
-	EetingWebinarCancelURL = "/cgi-bin/meeting/webinar/cancel"
-	EetingWebinarEnrollApproveURL = "/cgi-bin/meeting/webinar/enroll/approve"
-	EetingWebinarEnrollDeleteURL = "/cgi-bin/meeting/webinar/enroll/delete"
-	EetingWebinarEnrollGetConfigURL = "/cgi-bin/meeting/webinar/enroll/get_config"
-	EetingWebinarEnrollListURL = "/cgi-bin/meeting/webinar/enroll/list"
+	EetingWebinarCancelURL                 = "/cgi-bin/meeting/webinar/cancel"
+	EetingWebinarEnrollApproveURL          = "/cgi-bin/meeting/webinar/enroll/approve"
+	EetingWebinarEnrollDeleteURL           = "/cgi-bin/meeting/webinar/enroll/delete"
+	EetingWebinarEnrollGetConfigURL        = "/cgi-bin/meeting/webinar/enroll/get_config"
+	EetingWebinarEnrollListURL             = "/cgi-bin/meeting/webinar/enroll/list"
 	EetingWebinarEnrollQueryByTmpOpenidURL = "/cgi-bin/meeting/webinar/enroll/query_by_tmp_openid"
-	EetingWebinarEnrollSetConfigURL = "/cgi-bin/meeting/webinar/enroll/set_config"
-	EetingWebinarGetURL = "/cgi-bin/meeting/webinar/get"
-	EetingWebinarListGuestURL = "/cgi-bin/meeting/webinar/list_guest"
-	EetingWebinarUpdateURL = "/cgi-bin/meeting/webinar/update"
-	EetingWebinarUpdateWarmUpURL = "/cgi-bin/meeting/webinar/update_warm_up"
+	EetingWebinarEnrollSetConfigURL        = "/cgi-bin/meeting/webinar/enroll/set_config"
+	EetingWebinarGetURL                    = "/cgi-bin/meeting/webinar/get"
+	EetingWebinarListGuestURL              = "/cgi-bin/meeting/webinar/list_guest"
+	EetingWebinarUpdateURL                 = "/cgi-bin/meeting/webinar/update"
+	EetingWebinarUpdateWarmUpURL           = "/cgi-bin/meeting/webinar/update_warm_up"
 )
 
 type Service struct {

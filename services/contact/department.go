@@ -8,13 +8,14 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
 )
+
 const (
-	EpartmentCreateURL = "/cgi-bin/department/create"
-	EpartmentDeleteURL = "/cgi-bin/department/delete"
-	EpartmentGetURL = "/cgi-bin/department/get"
-	EpartmentListURL = "/cgi-bin/department/list"
+	EpartmentCreateURL     = "/cgi-bin/department/create"
+	EpartmentDeleteURL     = "/cgi-bin/department/delete"
+	EpartmentGetURL        = "/cgi-bin/department/get"
+	EpartmentListURL       = "/cgi-bin/department/list"
 	EpartmentSimplelistURL = "/cgi-bin/department/simplelist"
-	EpartmentUpdateURL = "/cgi-bin/department/update"
+	EpartmentUpdateURL     = "/cgi-bin/department/update"
 )
 
 // CreateDepartment 创建部门

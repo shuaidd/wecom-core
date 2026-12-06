@@ -6,9 +6,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
 )
+
 const (
-	XmailAppGetMailListURL = "/cgi-bin/exmail/app/get_mail_list"
-	XmailAppReadMailURL = "/cgi-bin/exmail/app/read_mail"
+	XmailAppGetMailListURL  = "/cgi-bin/exmail/app/get_mail_list"
+	XmailAppReadMailURL     = "/cgi-bin/exmail/app/read_mail"
 	XmailMailGetNewcountURL = "/cgi-bin/exmail/mail/get_newcount"
 )
 

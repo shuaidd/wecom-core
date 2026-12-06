@@ -7,22 +7,23 @@ import (
 	"github.com/shuaidd/wecom-core/types/checkin"
 	"github.com/shuaidd/wecom-core/types/common"
 )
+
 const (
-	ArdwareGetHardwareCheckinDataURL = "/cgi-bin/hardware/get_hardware_checkin_data"
-	HeckinAddCheckinOptionURL = "/cgi-bin/checkin/add_checkin_option"
-	HeckinAddCheckinRecordURL = "/cgi-bin/checkin/add_checkin_record"
-	HeckinAddcheckinuserfaceURL = "/cgi-bin/checkin/addcheckinuserface"
+	ArdwareGetHardwareCheckinDataURL      = "/cgi-bin/hardware/get_hardware_checkin_data"
+	HeckinAddCheckinOptionURL             = "/cgi-bin/checkin/add_checkin_option"
+	HeckinAddCheckinRecordURL             = "/cgi-bin/checkin/add_checkin_record"
+	HeckinAddcheckinuserfaceURL           = "/cgi-bin/checkin/addcheckinuserface"
 	HeckinClearCheckinOptionArrayFieldURL = "/cgi-bin/checkin/clear_checkin_option_array_field"
-	HeckinDelCheckinOptionURL = "/cgi-bin/checkin/del_checkin_option"
-	HeckinGetcheckinDaydataURL = "/cgi-bin/checkin/getcheckin_daydata"
-	HeckinGetcheckinMonthdataURL = "/cgi-bin/checkin/getcheckin_monthdata"
-	HeckinGetcheckindataURL = "/cgi-bin/checkin/getcheckindata"
-	HeckinGetcheckinoptionURL = "/cgi-bin/checkin/getcheckinoption"
-	HeckinGetcheckinschedulistURL = "/cgi-bin/checkin/getcheckinschedulist"
-	HeckinGetcorpcheckinoptionURL = "/cgi-bin/checkin/getcorpcheckinoption"
-	HeckinPunchCorrectionURL = "/cgi-bin/checkin/punch_correction"
-	HeckinSetcheckinschedulistURL = "/cgi-bin/checkin/setcheckinschedulist"
-	HeckinUpdateCheckinOptionURL = "/cgi-bin/checkin/update_checkin_option"
+	HeckinDelCheckinOptionURL             = "/cgi-bin/checkin/del_checkin_option"
+	HeckinGetcheckinDaydataURL            = "/cgi-bin/checkin/getcheckin_daydata"
+	HeckinGetcheckinMonthdataURL          = "/cgi-bin/checkin/getcheckin_monthdata"
+	HeckinGetcheckindataURL               = "/cgi-bin/checkin/getcheckindata"
+	HeckinGetcheckinoptionURL             = "/cgi-bin/checkin/getcheckinoption"
+	HeckinGetcheckinschedulistURL         = "/cgi-bin/checkin/getcheckinschedulist"
+	HeckinGetcorpcheckinoptionURL         = "/cgi-bin/checkin/getcorpcheckinoption"
+	HeckinPunchCorrectionURL              = "/cgi-bin/checkin/punch_correction"
+	HeckinSetcheckinschedulistURL         = "/cgi-bin/checkin/setcheckinschedulist"
+	HeckinUpdateCheckinOptionURL          = "/cgi-bin/checkin/update_checkin_option"
 )
 
 // Service 打卡相关接口服务

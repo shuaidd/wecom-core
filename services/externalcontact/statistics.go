@@ -6,10 +6,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactGetUserBehaviorDataURL = "/cgi-bin/externalcontact/get_user_behavior_data"
+	XternalcontactGetUserBehaviorDataURL          = "/cgi-bin/externalcontact/get_user_behavior_data"
 	XternalcontactGroupchatStatisticGroupByDayURL = "/cgi-bin/externalcontact/groupchat/statistic_group_by_day"
-	XternalcontactGroupchatStatisticURL = "/cgi-bin/externalcontact/groupchat/statistic"
+	XternalcontactGroupchatStatisticURL           = "/cgi-bin/externalcontact/groupchat/statistic"
 )
 
 // GetGroupChatStatistic 获取群聊数据统计（按群主聚合）

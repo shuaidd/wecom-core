@@ -7,16 +7,17 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactAddCorpTagURL = "/cgi-bin/externalcontact/add_corp_tag"
-	XternalcontactAddStrategyTagURL = "/cgi-bin/externalcontact/add_strategy_tag"
-	XternalcontactDelCorpTagURL = "/cgi-bin/externalcontact/del_corp_tag"
-	XternalcontactDelStrategyTagURL = "/cgi-bin/externalcontact/del_strategy_tag"
-	XternalcontactEditCorpTagURL = "/cgi-bin/externalcontact/edit_corp_tag"
-	XternalcontactEditStrategyTagURL = "/cgi-bin/externalcontact/edit_strategy_tag"
-	XternalcontactGetCorpTagListURL = "/cgi-bin/externalcontact/get_corp_tag_list"
+	XternalcontactAddCorpTagURL         = "/cgi-bin/externalcontact/add_corp_tag"
+	XternalcontactAddStrategyTagURL     = "/cgi-bin/externalcontact/add_strategy_tag"
+	XternalcontactDelCorpTagURL         = "/cgi-bin/externalcontact/del_corp_tag"
+	XternalcontactDelStrategyTagURL     = "/cgi-bin/externalcontact/del_strategy_tag"
+	XternalcontactEditCorpTagURL        = "/cgi-bin/externalcontact/edit_corp_tag"
+	XternalcontactEditStrategyTagURL    = "/cgi-bin/externalcontact/edit_strategy_tag"
+	XternalcontactGetCorpTagListURL     = "/cgi-bin/externalcontact/get_corp_tag_list"
 	XternalcontactGetStrategyTagListURL = "/cgi-bin/externalcontact/get_strategy_tag_list"
-	XternalcontactMarkTagURL = "/cgi-bin/externalcontact/mark_tag"
+	XternalcontactMarkTagURL            = "/cgi-bin/externalcontact/mark_tag"
 )
 
 // GetCorpTagList 获取企业标签库

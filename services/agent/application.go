@@ -8,10 +8,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/agent"
 )
+
 const (
-	GentGetURL = "/cgi-bin/agent/get"
+	GentGetURL  = "/cgi-bin/agent/get"
 	GentListURL = "/cgi-bin/agent/list"
-	GentSetURL = "/cgi-bin/agent/set"
+	GentSetURL  = "/cgi-bin/agent/set"
 )
 
 // Get 获取指定的应用详情

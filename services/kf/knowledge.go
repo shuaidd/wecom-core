@@ -6,15 +6,16 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
-	FKnowledgeAddGroupURL = "/cgi-bin/kf/knowledge/add_group"
-	FKnowledgeAddIntentURL = "/cgi-bin/kf/knowledge/add_intent"
-	FKnowledgeDelGroupURL = "/cgi-bin/kf/knowledge/del_group"
-	FKnowledgeDelIntentURL = "/cgi-bin/kf/knowledge/del_intent"
-	FKnowledgeListGroupURL = "/cgi-bin/kf/knowledge/list_group"
+	FKnowledgeAddGroupURL   = "/cgi-bin/kf/knowledge/add_group"
+	FKnowledgeAddIntentURL  = "/cgi-bin/kf/knowledge/add_intent"
+	FKnowledgeDelGroupURL   = "/cgi-bin/kf/knowledge/del_group"
+	FKnowledgeDelIntentURL  = "/cgi-bin/kf/knowledge/del_intent"
+	FKnowledgeListGroupURL  = "/cgi-bin/kf/knowledge/list_group"
 	FKnowledgeListIntentURL = "/cgi-bin/kf/knowledge/list_intent"
-	FKnowledgeModGroupURL = "/cgi-bin/kf/knowledge/mod_group"
-	FKnowledgeModIntentURL = "/cgi-bin/kf/knowledge/mod_intent"
+	FKnowledgeModGroupURL   = "/cgi-bin/kf/knowledge/mod_group"
+	FKnowledgeModIntentURL  = "/cgi-bin/kf/knowledge/mod_intent"
 )
 
 // ===================== 知识库分组管理 =====================

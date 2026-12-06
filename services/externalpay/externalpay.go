@@ -6,14 +6,15 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/externalpay"
 )
+
 const (
-	IniapppayApplyMchURL = "/cgi-bin/miniapppay/apply_mch"
+	IniapppayApplyMchURL           = "/cgi-bin/miniapppay/apply_mch"
 	IniapppayGetApplymentStatusURL = "/cgi-bin/miniapppay/get_applyment_status"
-	XternalpayGetBillListURL = "/cgi-bin/externalpay/get_bill_list"
-	XternalpayGetFundFlowURL = "/cgi-bin/externalpay/get_fund_flow"
-	XternalpayGetPaymentInfoURL = "/cgi-bin/externalpay/get_payment_info"
-	XternalpayGetmerchantURL = "/cgi-bin/externalpay/getmerchant"
-	XternalpaySetMchUseScopeURL = "/cgi-bin/externalpay/set_mch_use_scope"
+	XternalpayGetBillListURL       = "/cgi-bin/externalpay/get_bill_list"
+	XternalpayGetFundFlowURL       = "/cgi-bin/externalpay/get_fund_flow"
+	XternalpayGetPaymentInfoURL    = "/cgi-bin/externalpay/get_payment_info"
+	XternalpayGetmerchantURL       = "/cgi-bin/externalpay/getmerchant"
+	XternalpaySetMchUseScopeURL    = "/cgi-bin/externalpay/set_mch_use_scope"
 )
 
 type Service struct {

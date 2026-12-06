@@ -6,10 +6,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/updown"
 )
+
 const (
 	OrpgroupBatchExternalUseridToPendingIdURL = "/cgi-bin/corpgroup/batch/external_userid_to_pending_id"
-	OrpgroupUnionidToExternalUseridURL = "/cgi-bin/corpgroup/unionid_to_external_userid"
-	OrpgroupUnionidToPendingIdURL = "/cgi-bin/corpgroup/unionid_to_pending_id"
+	OrpgroupUnionidToExternalUseridURL        = "/cgi-bin/corpgroup/unionid_to_external_userid"
+	OrpgroupUnionidToPendingIdURL             = "/cgi-bin/corpgroup/unionid_to_pending_id"
 )
 
 // UnionIDToExternalUserID 通过unionid和openid查询external_userid

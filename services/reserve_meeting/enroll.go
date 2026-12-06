@@ -6,14 +6,15 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/reserve_meeting"
 )
+
 const (
-	EetingEnrollApproveURL = "/cgi-bin/meeting/enroll/approve"
-	EetingEnrollDeleteURL = "/cgi-bin/meeting/enroll/delete"
-	EetingEnrollGetConfigURL = "/cgi-bin/meeting/enroll/get_config"
-	EetingEnrollImportURL = "/cgi-bin/meeting/enroll/import"
-	EetingEnrollListURL = "/cgi-bin/meeting/enroll/list"
+	EetingEnrollApproveURL          = "/cgi-bin/meeting/enroll/approve"
+	EetingEnrollDeleteURL           = "/cgi-bin/meeting/enroll/delete"
+	EetingEnrollGetConfigURL        = "/cgi-bin/meeting/enroll/get_config"
+	EetingEnrollImportURL           = "/cgi-bin/meeting/enroll/import"
+	EetingEnrollListURL             = "/cgi-bin/meeting/enroll/list"
 	EetingEnrollQueryByTmpOpenidURL = "/cgi-bin/meeting/enroll/query_by_tmp_openid"
-	EetingEnrollSetConfigURL = "/cgi-bin/meeting/enroll/set_config"
+	EetingEnrollSetConfigURL        = "/cgi-bin/meeting/enroll/set_config"
 )
 
 // EnrollQueryByTmpOpenID 获取会议成员报名ID

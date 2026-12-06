@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/security"
 )
+
 const (
 	EcurityMemberOperLogListURL = "/cgi-bin/security/member_oper_log/list"
 )

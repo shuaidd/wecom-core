@@ -7,14 +7,15 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/reserve_meeting"
 )
+
 const (
-	EetingCancelURL = "/cgi-bin/meeting/cancel"
+	EetingCancelURL               = "/cgi-bin/meeting/cancel"
 	EetingCheckDeviceInMeetingURL = "/cgi-bin/meeting/check_device_in_meeting"
-	EetingCreateURL = "/cgi-bin/meeting/create"
-	EetingGetInfoURL = "/cgi-bin/meeting/get_info"
-	EetingGetQualityURL = "/cgi-bin/meeting/get_quality"
-	EetingGetUserMeetingidURL = "/cgi-bin/meeting/get_user_meetingid"
-	EetingUpdateURL = "/cgi-bin/meeting/update"
+	EetingCreateURL               = "/cgi-bin/meeting/create"
+	EetingGetInfoURL              = "/cgi-bin/meeting/get_info"
+	EetingGetQualityURL           = "/cgi-bin/meeting/get_quality"
+	EetingGetUserMeetingidURL     = "/cgi-bin/meeting/get_user_meetingid"
+	EetingUpdateURL               = "/cgi-bin/meeting/update"
 )
 
 // Service 预约会议高级管理服务

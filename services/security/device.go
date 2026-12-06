@@ -6,13 +6,14 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/security"
 )
+
 const (
-	EcurityTrustdeviceApproveURL = "/cgi-bin/security/trustdevice/approve"
-	EcurityTrustdeviceDeleteURL = "/cgi-bin/security/trustdevice/delete"
+	EcurityTrustdeviceApproveURL   = "/cgi-bin/security/trustdevice/approve"
+	EcurityTrustdeviceDeleteURL    = "/cgi-bin/security/trustdevice/delete"
 	EcurityTrustdeviceGetByUserURL = "/cgi-bin/security/trustdevice/get_by_user"
-	EcurityTrustdeviceImportURL = "/cgi-bin/security/trustdevice/import"
-	EcurityTrustdeviceListURL = "/cgi-bin/security/trustdevice/list"
-	EcurityTrustdeviceRejectURL = "/cgi-bin/security/trustdevice/reject"
+	EcurityTrustdeviceImportURL    = "/cgi-bin/security/trustdevice/import"
+	EcurityTrustdeviceListURL      = "/cgi-bin/security/trustdevice/list"
+	EcurityTrustdeviceRejectURL    = "/cgi-bin/security/trustdevice/reject"
 )
 
 // ImportTrustDevice 导入可信企业设备

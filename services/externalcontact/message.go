@@ -7,18 +7,19 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactAddMsgTemplateURL = "/cgi-bin/externalcontact/add_msg_template"
-	XternalcontactCancelGroupmsgSendURL = "/cgi-bin/externalcontact/cancel_groupmsg_send"
-	XternalcontactGetGroupmsgListV2URL = "/cgi-bin/externalcontact/get_groupmsg_list_v2"
-	XternalcontactGetGroupmsgSendResultURL = "/cgi-bin/externalcontact/get_groupmsg_send_result"
-	XternalcontactGetGroupmsgTaskURL = "/cgi-bin/externalcontact/get_groupmsg_task"
-	XternalcontactGroupWelcomeTemplateAddURL = "/cgi-bin/externalcontact/group_welcome_template/add"
-	XternalcontactGroupWelcomeTemplateDelURL = "/cgi-bin/externalcontact/group_welcome_template/del"
+	XternalcontactAddMsgTemplateURL           = "/cgi-bin/externalcontact/add_msg_template"
+	XternalcontactCancelGroupmsgSendURL       = "/cgi-bin/externalcontact/cancel_groupmsg_send"
+	XternalcontactGetGroupmsgListV2URL        = "/cgi-bin/externalcontact/get_groupmsg_list_v2"
+	XternalcontactGetGroupmsgSendResultURL    = "/cgi-bin/externalcontact/get_groupmsg_send_result"
+	XternalcontactGetGroupmsgTaskURL          = "/cgi-bin/externalcontact/get_groupmsg_task"
+	XternalcontactGroupWelcomeTemplateAddURL  = "/cgi-bin/externalcontact/group_welcome_template/add"
+	XternalcontactGroupWelcomeTemplateDelURL  = "/cgi-bin/externalcontact/group_welcome_template/del"
 	XternalcontactGroupWelcomeTemplateEditURL = "/cgi-bin/externalcontact/group_welcome_template/edit"
-	XternalcontactGroupWelcomeTemplateGetURL = "/cgi-bin/externalcontact/group_welcome_template/get"
-	XternalcontactRemindGroupmsgSendURL = "/cgi-bin/externalcontact/remind_groupmsg_send"
-	XternalcontactSendWelcomeMsgURL = "/cgi-bin/externalcontact/send_welcome_msg"
+	XternalcontactGroupWelcomeTemplateGetURL  = "/cgi-bin/externalcontact/group_welcome_template/get"
+	XternalcontactRemindGroupmsgSendURL       = "/cgi-bin/externalcontact/remind_groupmsg_send"
+	XternalcontactSendWelcomeMsgURL           = "/cgi-bin/externalcontact/send_welcome_msg"
 )
 
 // AddMsgTemplate 创建企业群发

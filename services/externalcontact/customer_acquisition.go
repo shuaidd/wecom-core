@@ -8,16 +8,17 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactCustomerAcquisitionCreateLinkURL = "/cgi-bin/externalcontact/customer_acquisition/create_link"
-	XternalcontactCustomerAcquisitionCustomerURL = "/cgi-bin/externalcontact/customer_acquisition/customer"
-	XternalcontactCustomerAcquisitionDeleteLinkURL = "/cgi-bin/externalcontact/customer_acquisition/delete_link"
+	XternalcontactCustomerAcquisitionCreateLinkURL  = "/cgi-bin/externalcontact/customer_acquisition/create_link"
+	XternalcontactCustomerAcquisitionCustomerURL    = "/cgi-bin/externalcontact/customer_acquisition/customer"
+	XternalcontactCustomerAcquisitionDeleteLinkURL  = "/cgi-bin/externalcontact/customer_acquisition/delete_link"
 	XternalcontactCustomerAcquisitionGetChatInfoURL = "/cgi-bin/externalcontact/customer_acquisition/get_chat_info"
-	XternalcontactCustomerAcquisitionGetURL = "/cgi-bin/externalcontact/customer_acquisition/get"
-	XternalcontactCustomerAcquisitionListLinkURL = "/cgi-bin/externalcontact/customer_acquisition/list_link"
-	XternalcontactCustomerAcquisitionQuotaURL = "/cgi-bin/externalcontact/customer_acquisition_quota"
-	XternalcontactCustomerAcquisitionStatisticURL = "/cgi-bin/externalcontact/customer_acquisition/statistic"
-	XternalcontactCustomerAcquisitionUpdateLinkURL = "/cgi-bin/externalcontact/customer_acquisition/update_link"
+	XternalcontactCustomerAcquisitionGetURL         = "/cgi-bin/externalcontact/customer_acquisition/get"
+	XternalcontactCustomerAcquisitionListLinkURL    = "/cgi-bin/externalcontact/customer_acquisition/list_link"
+	XternalcontactCustomerAcquisitionQuotaURL       = "/cgi-bin/externalcontact/customer_acquisition_quota"
+	XternalcontactCustomerAcquisitionStatisticURL   = "/cgi-bin/externalcontact/customer_acquisition/statistic"
+	XternalcontactCustomerAcquisitionUpdateLinkURL  = "/cgi-bin/externalcontact/customer_acquisition/update_link"
 )
 
 // ListAcquisitionLink 获取获客链接列表

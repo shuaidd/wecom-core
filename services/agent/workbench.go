@@ -6,12 +6,13 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/agent"
 )
+
 const (
 	GentBatchSetWorkbenchDataURL = "/cgi-bin/agent/batch_set_workbench_data"
-	GentGetWorkbenchDataURL = "/cgi-bin/agent/get_workbench_data"
-	GentGetWorkbenchTemplateURL = "/cgi-bin/agent/get_workbench_template"
-	GentSetWorkbenchDataURL = "/cgi-bin/agent/set_workbench_data"
-	GentSetWorkbenchTemplateURL = "/cgi-bin/agent/set_workbench_template"
+	GentGetWorkbenchDataURL      = "/cgi-bin/agent/get_workbench_data"
+	GentGetWorkbenchTemplateURL  = "/cgi-bin/agent/get_workbench_template"
+	GentSetWorkbenchDataURL      = "/cgi-bin/agent/set_workbench_data"
+	GentSetWorkbenchTemplateURL  = "/cgi-bin/agent/set_workbench_template"
 )
 
 // SetWorkbenchTemplate 设置应用在工作台展示的模板

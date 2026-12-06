@@ -8,12 +8,13 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactAddInterceptRuleURL = "/cgi-bin/externalcontact/add_intercept_rule"
-	XternalcontactDelInterceptRuleURL = "/cgi-bin/externalcontact/del_intercept_rule"
+	XternalcontactAddInterceptRuleURL     = "/cgi-bin/externalcontact/add_intercept_rule"
+	XternalcontactDelInterceptRuleURL     = "/cgi-bin/externalcontact/del_intercept_rule"
 	XternalcontactGetInterceptRuleListURL = "/cgi-bin/externalcontact/get_intercept_rule_list"
-	XternalcontactGetInterceptRuleURL = "/cgi-bin/externalcontact/get_intercept_rule"
-	XternalcontactUpdateInterceptRuleURL = "/cgi-bin/externalcontact/update_intercept_rule"
+	XternalcontactGetInterceptRuleURL     = "/cgi-bin/externalcontact/get_intercept_rule"
+	XternalcontactUpdateInterceptRuleURL  = "/cgi-bin/externalcontact/update_intercept_rule"
 )
 
 // AddInterceptRule 新建敏感词规则

@@ -8,11 +8,12 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
 	XternalcontactBatchGetByUserURL = "/cgi-bin/externalcontact/batch/get_by_user"
-	XternalcontactGetURL = "/cgi-bin/externalcontact/get"
-	XternalcontactListURL = "/cgi-bin/externalcontact/list"
-	XternalcontactRemarkURL = "/cgi-bin/externalcontact/remark"
+	XternalcontactGetURL            = "/cgi-bin/externalcontact/get"
+	XternalcontactListURL           = "/cgi-bin/externalcontact/list"
+	XternalcontactRemarkURL         = "/cgi-bin/externalcontact/remark"
 )
 
 // ListExternalContact 获取客户列表

@@ -6,11 +6,12 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/journal"
 )
+
 const (
 	AJournalDownloadWedriveFileURL = "/cgi-bin/oa/journal/download_wedrive_file"
-	AJournalGetRecordDetailURL = "/cgi-bin/oa/journal/get_record_detail"
-	AJournalGetRecordListURL = "/cgi-bin/oa/journal/get_record_list"
-	AJournalGetStatListURL = "/cgi-bin/oa/journal/get_stat_list"
+	AJournalGetRecordDetailURL     = "/cgi-bin/oa/journal/get_record_detail"
+	AJournalGetRecordListURL       = "/cgi-bin/oa/journal/get_record_list"
+	AJournalGetStatListURL         = "/cgi-bin/oa/journal/get_stat_list"
 )
 
 type Service struct {

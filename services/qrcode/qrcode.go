@@ -8,8 +8,9 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/qrcode"
 )
+
 const (
-	AtchInviteURL = "/cgi-bin/batch/invite"
+	AtchInviteURL       = "/cgi-bin/batch/invite"
 	OrpGetJoinQrcodeURL = "/cgi-bin/corp/get_join_qrcode"
 )
 

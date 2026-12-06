@@ -8,9 +8,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/agent"
 )
+
 const (
 	EnuDeleteURL = "/cgi-bin/menu/delete"
-	EnuGetURL = "/cgi-bin/menu/get"
+	EnuGetURL    = "/cgi-bin/menu/get"
 )
 
 // CreateMenu 创建菜单

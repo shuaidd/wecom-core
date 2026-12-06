@@ -8,20 +8,21 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
 )
+
 const (
-	SerAuthsuccURL = "/cgi-bin/user/authsucc"
-	SerBatchdeleteURL = "/cgi-bin/user/batchdelete"
-	SerConvertToOpenidURL = "/cgi-bin/user/convert_to_openid"
-	SerConvertToUseridURL = "/cgi-bin/user/convert_to_userid"
-	SerCreateURL = "/cgi-bin/user/create"
-	SerDeleteURL = "/cgi-bin/user/delete"
-	SerGetURL = "/cgi-bin/user/get"
+	SerAuthsuccURL         = "/cgi-bin/user/authsucc"
+	SerBatchdeleteURL      = "/cgi-bin/user/batchdelete"
+	SerConvertToOpenidURL  = "/cgi-bin/user/convert_to_openid"
+	SerConvertToUseridURL  = "/cgi-bin/user/convert_to_userid"
+	SerCreateURL           = "/cgi-bin/user/create"
+	SerDeleteURL           = "/cgi-bin/user/delete"
+	SerGetURL              = "/cgi-bin/user/get"
 	SerGetUseridByEmailURL = "/cgi-bin/user/get_userid_by_email"
-	SerGetuseridURL = "/cgi-bin/user/getuserid"
-	SerListIdURL = "/cgi-bin/user/list_id"
-	SerListURL = "/cgi-bin/user/list"
-	SerSimplelistURL = "/cgi-bin/user/simplelist"
-	SerUpdateURL = "/cgi-bin/user/update"
+	SerGetuseridURL        = "/cgi-bin/user/getuserid"
+	SerListIdURL           = "/cgi-bin/user/list_id"
+	SerListURL             = "/cgi-bin/user/list"
+	SerSimplelistURL       = "/cgi-bin/user/simplelist"
+	SerUpdateURL           = "/cgi-bin/user/update"
 )
 
 // CreateUser 创建成员

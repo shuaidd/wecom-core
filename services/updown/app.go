@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/updown"
 )
+
 const (
 	OrpgroupCorpListAppShareInfoURL = "/cgi-bin/corpgroup/corp/list_app_share_info"
 )

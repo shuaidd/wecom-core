@@ -7,13 +7,14 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactCustomerStrategyCreateURL = "/cgi-bin/externalcontact/customer_strategy/create"
-	XternalcontactCustomerStrategyDelURL = "/cgi-bin/externalcontact/customer_strategy/del"
-	XternalcontactCustomerStrategyEditURL = "/cgi-bin/externalcontact/customer_strategy/edit"
+	XternalcontactCustomerStrategyCreateURL   = "/cgi-bin/externalcontact/customer_strategy/create"
+	XternalcontactCustomerStrategyDelURL      = "/cgi-bin/externalcontact/customer_strategy/del"
+	XternalcontactCustomerStrategyEditURL     = "/cgi-bin/externalcontact/customer_strategy/edit"
 	XternalcontactCustomerStrategyGetRangeURL = "/cgi-bin/externalcontact/customer_strategy/get_range"
-	XternalcontactCustomerStrategyGetURL = "/cgi-bin/externalcontact/customer_strategy/get"
-	XternalcontactCustomerStrategyListURL = "/cgi-bin/externalcontact/customer_strategy/list"
+	XternalcontactCustomerStrategyGetURL      = "/cgi-bin/externalcontact/customer_strategy/get"
+	XternalcontactCustomerStrategyListURL     = "/cgi-bin/externalcontact/customer_strategy/list"
 )
 
 // ListStrategy 获取规则组列表

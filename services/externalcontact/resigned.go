@@ -6,8 +6,9 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactGetUnassignedListURL = "/cgi-bin/externalcontact/get_unassigned_list"
+	XternalcontactGetUnassignedListURL        = "/cgi-bin/externalcontact/get_unassigned_list"
 	XternalcontactResignedTransferCustomerURL = "/cgi-bin/externalcontact/resigned/transfer_customer"
 )
 

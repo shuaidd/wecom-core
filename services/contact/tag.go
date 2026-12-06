@@ -8,14 +8,15 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
 )
+
 const (
 	AgAddtagusersURL = "/cgi-bin/tag/addtagusers"
-	AgCreateURL = "/cgi-bin/tag/create"
-	AgDeleteURL = "/cgi-bin/tag/delete"
+	AgCreateURL      = "/cgi-bin/tag/create"
+	AgDeleteURL      = "/cgi-bin/tag/delete"
 	AgDeltagusersURL = "/cgi-bin/tag/deltagusers"
-	AgGetURL = "/cgi-bin/tag/get"
-	AgListURL = "/cgi-bin/tag/list"
-	AgUpdateURL = "/cgi-bin/tag/update"
+	AgGetURL         = "/cgi-bin/tag/get"
+	AgListURL        = "/cgi-bin/tag/list"
+	AgUpdateURL      = "/cgi-bin/tag/update"
 )
 
 // CreateTag 创建标签

@@ -8,16 +8,17 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/living"
 )
+
 const (
-	IvingCancelURL = "/cgi-bin/living/cancel"
-	IvingCreateURL = "/cgi-bin/living/create"
-	IvingDeleteReplayDataURL = "/cgi-bin/living/delete_replay_data"
-	IvingGetLivingCodeURL = "/cgi-bin/living/get_living_code"
-	IvingGetLivingInfoURL = "/cgi-bin/living/get_living_info"
+	IvingCancelURL             = "/cgi-bin/living/cancel"
+	IvingCreateURL             = "/cgi-bin/living/create"
+	IvingDeleteReplayDataURL   = "/cgi-bin/living/delete_replay_data"
+	IvingGetLivingCodeURL      = "/cgi-bin/living/get_living_code"
+	IvingGetLivingInfoURL      = "/cgi-bin/living/get_living_info"
 	IvingGetLivingShareInfoURL = "/cgi-bin/living/get_living_share_info"
 	IvingGetUserAllLivingidURL = "/cgi-bin/living/get_user_all_livingid"
-	IvingGetWatchStatURL = "/cgi-bin/living/get_watch_stat"
-	IvingModifyURL = "/cgi-bin/living/modify"
+	IvingGetWatchStatURL       = "/cgi-bin/living/get_watch_stat"
+	IvingModifyURL             = "/cgi-bin/living/modify"
 )
 
 // Service 直播服务

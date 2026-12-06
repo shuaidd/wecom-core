@@ -6,9 +6,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/miniapppay"
 )
+
 const (
 	IniapppayGetRefundDetailURL = "/cgi-bin/miniapppay/get_refund_detail"
-	IniapppayRefundURL = "/cgi-bin/miniapppay/refund"
+	IniapppayRefundURL          = "/cgi-bin/miniapppay/refund"
 )
 
 func (s *Service) Refund(ctx context.Context, req *miniapppay.RefundRequest) (*miniapppay.RefundResponse, error) {

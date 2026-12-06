@@ -7,19 +7,20 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/meeting"
 )
+
 const (
-	EetingRoomsBookURL = "/cgi-bin/meeting/rooms/book"
-	EetingRoomsCallURL = "/cgi-bin/meeting/rooms/call"
-	EetingRoomsCancelCallURL = "/cgi-bin/meeting/rooms/cancel_call"
-	EetingRoomsGetConfigURL = "/cgi-bin/meeting/rooms/get_config"
-	EetingRoomsGetInfoURL = "/cgi-bin/meeting/rooms/get_info"
-	EetingRoomsGetInventoryURL = "/cgi-bin/meeting/rooms/get_inventory"
+	EetingRoomsBookURL              = "/cgi-bin/meeting/rooms/book"
+	EetingRoomsCallURL              = "/cgi-bin/meeting/rooms/call"
+	EetingRoomsCancelCallURL        = "/cgi-bin/meeting/rooms/cancel_call"
+	EetingRoomsGetConfigURL         = "/cgi-bin/meeting/rooms/get_config"
+	EetingRoomsGetInfoURL           = "/cgi-bin/meeting/rooms/get_info"
+	EetingRoomsGetInventoryURL      = "/cgi-bin/meeting/rooms/get_inventory"
 	EetingRoomsGetResponseStatusURL = "/cgi-bin/meeting/rooms/get_response_status"
-	EetingRoomsListControllersURL = "/cgi-bin/meeting/rooms/list_controllers"
-	EetingRoomsListDevicesURL = "/cgi-bin/meeting/rooms/list_devices"
-	EetingRoomsListMeetingsURL = "/cgi-bin/meeting/rooms/list_meetings"
-	EetingRoomsListURL = "/cgi-bin/meeting/rooms/list"
-	EetingRoomsReleaseURL = "/cgi-bin/meeting/rooms/release"
+	EetingRoomsListControllersURL   = "/cgi-bin/meeting/rooms/list_controllers"
+	EetingRoomsListDevicesURL       = "/cgi-bin/meeting/rooms/list_devices"
+	EetingRoomsListMeetingsURL      = "/cgi-bin/meeting/rooms/list_meetings"
+	EetingRoomsListURL              = "/cgi-bin/meeting/rooms/list"
+	EetingRoomsReleaseURL           = "/cgi-bin/meeting/rooms/release"
 )
 
 // ListMeetingRooms 获取企业下的Rooms会议室列表

@@ -7,11 +7,12 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
 )
+
 const (
-	AtchGetresultURL = "/cgi-bin/batch/getresult"
+	AtchGetresultURL    = "/cgi-bin/batch/getresult"
 	AtchReplacepartyURL = "/cgi-bin/batch/replaceparty"
-	AtchReplaceuserURL = "/cgi-bin/batch/replaceuser"
-	AtchSyncuserURL = "/cgi-bin/batch/syncuser"
+	AtchReplaceuserURL  = "/cgi-bin/batch/replaceuser"
+	AtchSyncuserURL     = "/cgi-bin/batch/syncuser"
 )
 
 // SyncUsers 增量更新成员

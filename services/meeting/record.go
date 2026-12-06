@@ -7,22 +7,23 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/meeting"
 )
+
 const (
-	EetingRecordDeleteFileURL = "/cgi-bin/meeting/record/delete_file"
-	EetingRecordDeleteURL = "/cgi-bin/meeting/record/delete"
-	EetingRecordGetFileListURL = "/cgi-bin/meeting/record/get_file_list"
-	EetingRecordGetFileURL = "/cgi-bin/meeting/record/get_file"
-	EetingRecordGetStatisticsURL = "/cgi-bin/meeting/record/get_statistics"
-	EetingRecordListURL = "/cgi-bin/meeting/record/list"
-	EetingRecordTranscriptGetDetailURL = "/cgi-bin/meeting/record/transcript/get_detail"
+	EetingRecordDeleteFileURL                 = "/cgi-bin/meeting/record/delete_file"
+	EetingRecordDeleteURL                     = "/cgi-bin/meeting/record/delete"
+	EetingRecordGetFileListURL                = "/cgi-bin/meeting/record/get_file_list"
+	EetingRecordGetFileURL                    = "/cgi-bin/meeting/record/get_file"
+	EetingRecordGetStatisticsURL              = "/cgi-bin/meeting/record/get_statistics"
+	EetingRecordListURL                       = "/cgi-bin/meeting/record/list"
+	EetingRecordTranscriptGetDetailURL        = "/cgi-bin/meeting/record/transcript/get_detail"
 	EetingRecordTranscriptGetParagraphListURL = "/cgi-bin/meeting/record/transcript/get_paragraph_list"
-	EetingRecordTranscriptSearchURL = "/cgi-bin/meeting/record/transcript/search"
-	EetingRecordUpdateSharingConfigURL = "/cgi-bin/meeting/record/update_sharing_config"
-	EetingVipBatchAddJobResultURL = "/cgi-bin/meeting/vip/batch_add_job_result"
-	EetingVipBatchDelJobResultURL = "/cgi-bin/meeting/vip/batch_del_job_result"
-	EetingVipListURL = "/cgi-bin/meeting/vip/list"
-	EetingVipSubmitBatchAddJobURL = "/cgi-bin/meeting/vip/submit_batch_add_job"
-	EetingVipSubmitBatchDelJobURL = "/cgi-bin/meeting/vip/submit_batch_del_job"
+	EetingRecordTranscriptSearchURL           = "/cgi-bin/meeting/record/transcript/search"
+	EetingRecordUpdateSharingConfigURL        = "/cgi-bin/meeting/record/update_sharing_config"
+	EetingVipBatchAddJobResultURL             = "/cgi-bin/meeting/vip/batch_add_job_result"
+	EetingVipBatchDelJobResultURL             = "/cgi-bin/meeting/vip/batch_del_job_result"
+	EetingVipListURL                          = "/cgi-bin/meeting/vip/list"
+	EetingVipSubmitBatchAddJobURL             = "/cgi-bin/meeting/vip/submit_batch_add_job"
+	EetingVipSubmitBatchDelJobURL             = "/cgi-bin/meeting/vip/submit_batch_del_job"
 )
 
 // UpdateSharingConfig 根据会议录制 ID 修改共享等配置

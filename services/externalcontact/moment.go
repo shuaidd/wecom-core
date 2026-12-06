@@ -8,21 +8,22 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactAddMomentTaskURL = "/cgi-bin/externalcontact/add_moment_task"
-	XternalcontactCancelMomentTaskURL = "/cgi-bin/externalcontact/cancel_moment_task"
-	XternalcontactGetMomentCommentsURL = "/cgi-bin/externalcontact/get_moment_comments"
-	XternalcontactGetMomentCustomerListURL = "/cgi-bin/externalcontact/get_moment_customer_list"
-	XternalcontactGetMomentListURL = "/cgi-bin/externalcontact/get_moment_list"
-	XternalcontactGetMomentSendResultURL = "/cgi-bin/externalcontact/get_moment_send_result"
-	XternalcontactGetMomentTaskResultURL = "/cgi-bin/externalcontact/get_moment_task_result"
-	XternalcontactGetMomentTaskURL = "/cgi-bin/externalcontact/get_moment_task"
-	XternalcontactMomentStrategyCreateURL = "/cgi-bin/externalcontact/moment_strategy/create"
-	XternalcontactMomentStrategyDelURL = "/cgi-bin/externalcontact/moment_strategy/del"
-	XternalcontactMomentStrategyEditURL = "/cgi-bin/externalcontact/moment_strategy/edit"
+	XternalcontactAddMomentTaskURL          = "/cgi-bin/externalcontact/add_moment_task"
+	XternalcontactCancelMomentTaskURL       = "/cgi-bin/externalcontact/cancel_moment_task"
+	XternalcontactGetMomentCommentsURL      = "/cgi-bin/externalcontact/get_moment_comments"
+	XternalcontactGetMomentCustomerListURL  = "/cgi-bin/externalcontact/get_moment_customer_list"
+	XternalcontactGetMomentListURL          = "/cgi-bin/externalcontact/get_moment_list"
+	XternalcontactGetMomentSendResultURL    = "/cgi-bin/externalcontact/get_moment_send_result"
+	XternalcontactGetMomentTaskResultURL    = "/cgi-bin/externalcontact/get_moment_task_result"
+	XternalcontactGetMomentTaskURL          = "/cgi-bin/externalcontact/get_moment_task"
+	XternalcontactMomentStrategyCreateURL   = "/cgi-bin/externalcontact/moment_strategy/create"
+	XternalcontactMomentStrategyDelURL      = "/cgi-bin/externalcontact/moment_strategy/del"
+	XternalcontactMomentStrategyEditURL     = "/cgi-bin/externalcontact/moment_strategy/edit"
 	XternalcontactMomentStrategyGetRangeURL = "/cgi-bin/externalcontact/moment_strategy/get_range"
-	XternalcontactMomentStrategyGetURL = "/cgi-bin/externalcontact/moment_strategy/get"
-	XternalcontactMomentStrategyListURL = "/cgi-bin/externalcontact/moment_strategy/list"
+	XternalcontactMomentStrategyGetURL      = "/cgi-bin/externalcontact/moment_strategy/get"
+	XternalcontactMomentStrategyListURL     = "/cgi-bin/externalcontact/moment_strategy/list"
 )
 
 // AddMomentTask 创建发表任务

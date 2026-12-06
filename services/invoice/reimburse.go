@@ -6,11 +6,12 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/invoice"
 )
+
 const (
-	ArdInvoiceReimburseGetinvoiceinfoURL = "/cgi-bin/card/invoice/reimburse/getinvoiceinfo"
+	ArdInvoiceReimburseGetinvoiceinfoURL      = "/cgi-bin/card/invoice/reimburse/getinvoiceinfo"
 	ArdInvoiceReimburseGetinvoiceinfobatchURL = "/cgi-bin/card/invoice/reimburse/getinvoiceinfobatch"
 	ArdInvoiceReimburseUpdateinvoicestatusURL = "/cgi-bin/card/invoice/reimburse/updateinvoicestatus"
-	ArdInvoiceReimburseUpdatestatusbatchURL = "/cgi-bin/card/invoice/reimburse/updatestatusbatch"
+	ArdInvoiceReimburseUpdatestatusbatchURL   = "/cgi-bin/card/invoice/reimburse/updatestatusbatch"
 )
 
 // GetInvoiceInfo 查询电子发票

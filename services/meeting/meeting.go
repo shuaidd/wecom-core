@@ -7,13 +7,14 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/meeting"
 )
+
 const (
-	EetingCancelURL = "/cgi-bin/meeting/cancel"
-	EetingCreateURL = "/cgi-bin/meeting/create"
-	EetingGetInfoURL = "/cgi-bin/meeting/get_info"
-	EetingGetUserMeetingidURL = "/cgi-bin/meeting/get_user_meetingid"
+	EetingCancelURL                 = "/cgi-bin/meeting/cancel"
+	EetingCreateURL                 = "/cgi-bin/meeting/create"
+	EetingGetInfoURL                = "/cgi-bin/meeting/get_info"
+	EetingGetUserMeetingidURL       = "/cgi-bin/meeting/get_user_meetingid"
 	EetingStatisticsGetStartListURL = "/cgi-bin/meeting/statistics/get_start_list"
-	EetingUpdateURL = "/cgi-bin/meeting/update"
+	EetingUpdateURL                 = "/cgi-bin/meeting/update"
 )
 
 // Service 会议服务

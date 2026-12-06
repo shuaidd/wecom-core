@@ -7,12 +7,13 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactAddContactWayURL = "/cgi-bin/externalcontact/add_contact_way"
-	XternalcontactCloseTempChatURL = "/cgi-bin/externalcontact/close_temp_chat"
-	XternalcontactDelContactWayURL = "/cgi-bin/externalcontact/del_contact_way"
-	XternalcontactGetContactWayURL = "/cgi-bin/externalcontact/get_contact_way"
-	XternalcontactListContactWayURL = "/cgi-bin/externalcontact/list_contact_way"
+	XternalcontactAddContactWayURL    = "/cgi-bin/externalcontact/add_contact_way"
+	XternalcontactCloseTempChatURL    = "/cgi-bin/externalcontact/close_temp_chat"
+	XternalcontactDelContactWayURL    = "/cgi-bin/externalcontact/del_contact_way"
+	XternalcontactGetContactWayURL    = "/cgi-bin/externalcontact/get_contact_way"
+	XternalcontactListContactWayURL   = "/cgi-bin/externalcontact/list_contact_way"
 	XternalcontactUpdateContactWayURL = "/cgi-bin/externalcontact/update_contact_way"
 )
 

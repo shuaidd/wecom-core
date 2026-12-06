@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/corpgroup"
 )
+
 const (
 	IniprogramTransferSessionURL = "/cgi-bin/miniprogram/transfer_session"
 )

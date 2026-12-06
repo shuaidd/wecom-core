@@ -6,12 +6,13 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/updown"
 )
+
 const (
-	OrpgroupRuleAddRuleURL = "/cgi-bin/corpgroup/rule/add_rule"
-	OrpgroupRuleDeleteRuleURL = "/cgi-bin/corpgroup/rule/delete_rule"
+	OrpgroupRuleAddRuleURL     = "/cgi-bin/corpgroup/rule/add_rule"
+	OrpgroupRuleDeleteRuleURL  = "/cgi-bin/corpgroup/rule/delete_rule"
 	OrpgroupRuleGetRuleInfoURL = "/cgi-bin/corpgroup/rule/get_rule_info"
-	OrpgroupRuleListIdsURL = "/cgi-bin/corpgroup/rule/list_ids"
-	OrpgroupRuleModifyRuleURL = "/cgi-bin/corpgroup/rule/modify_rule"
+	OrpgroupRuleListIdsURL     = "/cgi-bin/corpgroup/rule/list_ids"
+	OrpgroupRuleModifyRuleURL  = "/cgi-bin/corpgroup/rule/modify_rule"
 )
 
 // AddRule 新增对接规则

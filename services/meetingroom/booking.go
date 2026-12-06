@@ -6,12 +6,13 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/meetingroom"
 )
+
 const (
-	AMeetingroomBookByMeetingURL = "/cgi-bin/oa/meetingroom/book_by_meeting"
+	AMeetingroomBookByMeetingURL  = "/cgi-bin/oa/meetingroom/book_by_meeting"
 	AMeetingroomBookByScheduleURL = "/cgi-bin/oa/meetingroom/book_by_schedule"
-	AMeetingroomBookURL = "/cgi-bin/oa/meetingroom/book"
-	AMeetingroomBookinfoGetURL = "/cgi-bin/oa/meetingroom/bookinfo/get"
-	AMeetingroomCancelBookURL = "/cgi-bin/oa/meetingroom/cancel_book"
+	AMeetingroomBookURL           = "/cgi-bin/oa/meetingroom/book"
+	AMeetingroomBookinfoGetURL    = "/cgi-bin/oa/meetingroom/bookinfo/get"
+	AMeetingroomCancelBookURL     = "/cgi-bin/oa/meetingroom/cancel_book"
 	AMeetingroomGetBookingInfoURL = "/cgi-bin/oa/meetingroom/get_booking_info"
 )
 

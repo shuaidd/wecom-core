@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/security"
 )
+
 const (
 	EcurityGetScreenOperRecordURL = "/cgi-bin/security/get_screen_oper_record"
 )

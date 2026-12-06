@@ -6,9 +6,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
 )
+
 const (
-	XmailAccountActEmailURL = "/cgi-bin/exmail/account/act_email"
-	XmailAppGetEmailAliasURL = "/cgi-bin/exmail/app/get_email_alias"
+	XmailAccountActEmailURL     = "/cgi-bin/exmail/account/act_email"
+	XmailAppGetEmailAliasURL    = "/cgi-bin/exmail/app/get_email_alias"
 	XmailAppUpdateEmailAliasURL = "/cgi-bin/exmail/app/update_email_alias"
 )
 

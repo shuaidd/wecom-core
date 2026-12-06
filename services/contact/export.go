@@ -7,12 +7,13 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
 )
+
 const (
 	XportDepartmentURL = "/cgi-bin/export/department"
-	XportGetResultURL = "/cgi-bin/export/get_result"
+	XportGetResultURL  = "/cgi-bin/export/get_result"
 	XportSimpleUserURL = "/cgi-bin/export/simple_user"
-	XportTaguserURL = "/cgi-bin/export/taguser"
-	XportUserURL = "/cgi-bin/export/user"
+	XportTaguserURL    = "/cgi-bin/export/taguser"
+	XportUserURL       = "/cgi-bin/export/user"
 )
 
 // ExportSimpleUser 导出成员

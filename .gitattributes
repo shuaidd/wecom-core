@@ -1,4 +1,6 @@
-# Go 源文件统一使用 LF，避免 Windows 检出时 CRLF 造成全文件级 diff 噪音
+# 统一换行符：仓库内一律存 LF，避免 Windows 检出后产生全文件级 diff 噪音。
+# Go 源文件检出时也保持 LF（gofmt 约定）；其余文本文件按平台惯例检出。
+* text=auto
 *.go text eol=lf
 *.mod text eol=lf
 *.sum text eol=lf

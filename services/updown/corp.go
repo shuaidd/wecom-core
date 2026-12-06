@@ -6,14 +6,15 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/updown"
 )
+
 const (
 	OrpgroupCorpGetChainCorpinfoListURL = "/cgi-bin/corpgroup/corp/get_chain_corpinfo_list"
-	OrpgroupCorpGetChainCorpinfoURL = "/cgi-bin/corpgroup/corp/get_chain_corpinfo"
-	OrpgroupCorpGetChainGroupURL = "/cgi-bin/corpgroup/corp/get_chain_group"
-	OrpgroupCorpGetChainListURL = "/cgi-bin/corpgroup/corp/get_chain_list"
+	OrpgroupCorpGetChainCorpinfoURL     = "/cgi-bin/corpgroup/corp/get_chain_corpinfo"
+	OrpgroupCorpGetChainGroupURL        = "/cgi-bin/corpgroup/corp/get_chain_group"
+	OrpgroupCorpGetChainListURL         = "/cgi-bin/corpgroup/corp/get_chain_list"
 	OrpgroupCorpGetChainUserCustomIdURL = "/cgi-bin/corpgroup/corp/get_chain_user_custom_id"
-	OrpgroupCorpRemoveCorpURL = "/cgi-bin/corpgroup/corp/remove_corp"
-	OrpgroupGetCorpSharedChainListURL = "/cgi-bin/corpgroup/get_corp_shared_chain_list"
+	OrpgroupCorpRemoveCorpURL           = "/cgi-bin/corpgroup/corp/remove_corp"
+	OrpgroupGetCorpSharedChainListURL   = "/cgi-bin/corpgroup/get_corp_shared_chain_list"
 )
 
 // GetChainList 获取上下游列表

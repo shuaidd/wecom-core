@@ -8,11 +8,12 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
-	FCustomerBatchgetURL = "/cgi-bin/kf/customer/batchget"
-	FCustomerCancelUpgradeServiceURL = "/cgi-bin/kf/customer/cancel_upgrade_service"
+	FCustomerBatchgetURL                = "/cgi-bin/kf/customer/batchget"
+	FCustomerCancelUpgradeServiceURL    = "/cgi-bin/kf/customer/cancel_upgrade_service"
 	FCustomerGetUpgradeServiceConfigURL = "/cgi-bin/kf/customer/get_upgrade_service_config"
-	FCustomerUpgradeServiceURL = "/cgi-bin/kf/customer/upgrade_service"
+	FCustomerUpgradeServiceURL          = "/cgi-bin/kf/customer/upgrade_service"
 )
 
 // BatchGetCustomer 批量获取客户基础信息

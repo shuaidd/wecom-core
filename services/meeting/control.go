@@ -7,16 +7,17 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/meeting"
 )
+
 const (
-	EetingRealcontrolCloseScreenShareURL = "/cgi-bin/meeting/realcontrol/close_screen_share"
-	EetingRealcontrolDismissURL = "/cgi-bin/meeting/realcontrol/dismiss"
-	EetingRealcontrolKickoutUsersURL = "/cgi-bin/meeting/realcontrol/kickout_users"
+	EetingRealcontrolCloseScreenShareURL       = "/cgi-bin/meeting/realcontrol/close_screen_share"
+	EetingRealcontrolDismissURL                = "/cgi-bin/meeting/realcontrol/dismiss"
+	EetingRealcontrolKickoutUsersURL           = "/cgi-bin/meeting/realcontrol/kickout_users"
 	EetingRealcontrolManageWaitingRoomUsersURL = "/cgi-bin/meeting/realcontrol/manage_waiting_room_users"
-	EetingRealcontrolMuteUserURL = "/cgi-bin/meeting/realcontrol/mute_user"
-	EetingRealcontrolSetCohostURL = "/cgi-bin/meeting/realcontrol/set_cohost"
-	EetingRealcontrolSetNicknamesURL = "/cgi-bin/meeting/realcontrol/set_nicknames"
-	EetingRealcontrolSetURL = "/cgi-bin/meeting/realcontrol/set"
-	EetingRealcontrolSwitchUserVideoURL = "/cgi-bin/meeting/realcontrol/switch_user_video"
+	EetingRealcontrolMuteUserURL               = "/cgi-bin/meeting/realcontrol/mute_user"
+	EetingRealcontrolSetCohostURL              = "/cgi-bin/meeting/realcontrol/set_cohost"
+	EetingRealcontrolSetNicknamesURL           = "/cgi-bin/meeting/realcontrol/set_nicknames"
+	EetingRealcontrolSetURL                    = "/cgi-bin/meeting/realcontrol/set"
+	EetingRealcontrolSwitchUserVideoURL        = "/cgi-bin/meeting/realcontrol/switch_user_video"
 )
 
 // KickoutUsers 移出成员

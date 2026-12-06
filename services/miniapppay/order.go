@@ -7,10 +7,11 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/miniapppay"
 )
+
 const (
-	IniapppayCloseOrderURL = "/cgi-bin/miniapppay/close_order"
+	IniapppayCloseOrderURL  = "/cgi-bin/miniapppay/close_order"
 	IniapppayCreateOrderURL = "/cgi-bin/miniapppay/create_order"
-	IniapppayGetOrderURL = "/cgi-bin/miniapppay/get_order"
+	IniapppayGetOrderURL    = "/cgi-bin/miniapppay/get_order"
 )
 
 func (s *Service) CreateOrder(ctx context.Context, req *miniapppay.CreateOrderRequest) (*miniapppay.CreateOrderResponse, error) {

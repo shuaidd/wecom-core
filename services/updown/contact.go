@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/updown"
 )
+
 const (
 	OrpgroupImportChainContactURL = "/cgi-bin/corpgroup/import_chain_contact"
 )

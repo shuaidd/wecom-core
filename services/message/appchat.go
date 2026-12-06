@@ -8,11 +8,12 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/message"
 )
+
 const (
 	EdocSmartsheetGroupchatListURL = "/cgi-bin/wedoc/smartsheet/groupchat/list"
-	PpchatGetURL = "/cgi-bin/appchat/get"
-	PpchatSendURL = "/cgi-bin/appchat/send"
-	PpchatUpdateURL = "/cgi-bin/appchat/update"
+	PpchatGetURL                   = "/cgi-bin/appchat/get"
+	PpchatSendURL                  = "/cgi-bin/appchat/send"
+	PpchatUpdateURL                = "/cgi-bin/appchat/update"
 )
 
 // SendAppChat 应用推送消息

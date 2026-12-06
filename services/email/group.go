@@ -8,10 +8,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
 )
+
 const (
 	XmailGroupCreateURL = "/cgi-bin/exmail/group/create"
 	XmailGroupDeleteURL = "/cgi-bin/exmail/group/delete"
-	XmailGroupGetURL = "/cgi-bin/exmail/group/get"
+	XmailGroupGetURL    = "/cgi-bin/exmail/group/get"
 	XmailGroupSearchURL = "/cgi-bin/exmail/group/search"
 	XmailGroupUpdateURL = "/cgi-bin/exmail/group/update"
 )

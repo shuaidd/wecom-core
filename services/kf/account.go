@@ -6,10 +6,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/kf"
 )
+
 const (
-	FAccountAddURL = "/cgi-bin/kf/account/add"
-	FAccountDelURL = "/cgi-bin/kf/account/del"
-	FAccountListURL = "/cgi-bin/kf/account/list"
+	FAccountAddURL    = "/cgi-bin/kf/account/add"
+	FAccountDelURL    = "/cgi-bin/kf/account/del"
+	FAccountListURL   = "/cgi-bin/kf/account/list"
 	FAccountUpdateURL = "/cgi-bin/kf/account/update"
 	FAddContactWayURL = "/cgi-bin/kf/add_contact_way"
 )

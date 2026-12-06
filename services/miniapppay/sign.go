@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/miniapppay"
 )
+
 const (
 	IniapppayGetSignURL = "/cgi-bin/miniapppay/get_sign"
 )

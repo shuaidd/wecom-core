@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/hr"
 )
+
 const (
 	RGetFieldsURL = "/cgi-bin/hr/get_fields"
 )

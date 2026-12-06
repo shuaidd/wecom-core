@@ -6,10 +6,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
 	XternalcontactGroupchatOnjobTransferURL = "/cgi-bin/externalcontact/groupchat/onjob_transfer"
-	XternalcontactTransferCustomerURL = "/cgi-bin/externalcontact/transfer_customer"
-	XternalcontactTransferResultURL = "/cgi-bin/externalcontact/transfer_result"
+	XternalcontactTransferCustomerURL       = "/cgi-bin/externalcontact/transfer_customer"
+	XternalcontactTransferResultURL         = "/cgi-bin/externalcontact/transfer_result"
 )
 
 // OnJobTransferCustomer 分配在职成员的客户

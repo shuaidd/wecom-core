@@ -7,6 +7,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/security"
 )
+
 const (
 	EcurityGetServerDomainIpURL = "/cgi-bin/security/get_server_domain_ip"
 )

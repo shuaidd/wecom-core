@@ -7,6 +7,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/updown"
 )
+
 const (
 	OrpgroupGetresultURL = "/cgi-bin/corpgroup/getresult"
 )

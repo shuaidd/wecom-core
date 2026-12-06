@@ -6,10 +6,11 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/email"
 )
+
 const (
 	XmailVipBatchAddURL = "/cgi-bin/exmail/vip/batch_add"
 	XmailVipBatchDelURL = "/cgi-bin/exmail/vip/batch_del"
-	XmailVipListURL = "/cgi-bin/exmail/vip/list"
+	XmailVipListURL     = "/cgi-bin/exmail/vip/list"
 )
 
 // BatchAddVIP 分配高级功能账号

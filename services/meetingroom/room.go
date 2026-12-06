@@ -6,9 +6,10 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/meetingroom"
 )
+
 const (
-	AMeetingroomAddURL = "/cgi-bin/oa/meetingroom/add"
-	AMeetingroomDelURL = "/cgi-bin/oa/meetingroom/del"
+	AMeetingroomAddURL  = "/cgi-bin/oa/meetingroom/add"
+	AMeetingroomDelURL  = "/cgi-bin/oa/meetingroom/del"
 	AMeetingroomEditURL = "/cgi-bin/oa/meetingroom/edit"
 	AMeetingroomListURL = "/cgi-bin/oa/meetingroom/list"
 )

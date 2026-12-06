@@ -7,6 +7,7 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/message"
 )
+
 const (
 	EssageRecallURL = "/cgi-bin/message/recall"
 )

@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/security"
 )
+
 const (
 	EcurityGetFileOperRecordURL = "/cgi-bin/security/get_file_oper_record"
 )

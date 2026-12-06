@@ -6,6 +6,7 @@ import (
 	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/types/contact"
 )
+
 const (
 	DconvertConvertTmpExternalUseridURL = "/cgi-bin/idconvert/convert_tmp_external_userid"
 )

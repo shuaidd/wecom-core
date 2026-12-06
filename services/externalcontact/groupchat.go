@@ -7,15 +7,16 @@ import (
 	"github.com/shuaidd/wecom-core/types/common"
 	"github.com/shuaidd/wecom-core/types/externalcontact"
 )
+
 const (
-	XternalcontactGroupchatAddJoinWayURL = "/cgi-bin/externalcontact/groupchat/add_join_way"
-	XternalcontactGroupchatDelJoinWayURL = "/cgi-bin/externalcontact/groupchat/del_join_way"
-	XternalcontactGroupchatGetJoinWayURL = "/cgi-bin/externalcontact/groupchat/get_join_way"
-	XternalcontactGroupchatGetURL = "/cgi-bin/externalcontact/groupchat/get"
-	XternalcontactGroupchatListURL = "/cgi-bin/externalcontact/groupchat/list"
-	XternalcontactGroupchatTransferURL = "/cgi-bin/externalcontact/groupchat/transfer"
+	XternalcontactGroupchatAddJoinWayURL    = "/cgi-bin/externalcontact/groupchat/add_join_way"
+	XternalcontactGroupchatDelJoinWayURL    = "/cgi-bin/externalcontact/groupchat/del_join_way"
+	XternalcontactGroupchatGetJoinWayURL    = "/cgi-bin/externalcontact/groupchat/get_join_way"
+	XternalcontactGroupchatGetURL           = "/cgi-bin/externalcontact/groupchat/get"
+	XternalcontactGroupchatListURL          = "/cgi-bin/externalcontact/groupchat/list"
+	XternalcontactGroupchatTransferURL      = "/cgi-bin/externalcontact/groupchat/transfer"
 	XternalcontactGroupchatUpdateJoinWayURL = "/cgi-bin/externalcontact/groupchat/update_join_way"
-	XternalcontactOpengidToChatidURL = "/cgi-bin/externalcontact/opengid_to_chatid"
+	XternalcontactOpengidToChatidURL        = "/cgi-bin/externalcontact/opengid_to_chatid"
 )
 
 // ListGroupChat 获取客户群列表
