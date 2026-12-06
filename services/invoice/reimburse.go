@@ -8,10 +8,10 @@ import (
 )
 
 const (
-	ArdInvoiceReimburseGetinvoiceinfoURL      = "/cgi-bin/card/invoice/reimburse/getinvoiceinfo"
-	ArdInvoiceReimburseGetinvoiceinfobatchURL = "/cgi-bin/card/invoice/reimburse/getinvoiceinfobatch"
-	ArdInvoiceReimburseUpdateinvoicestatusURL = "/cgi-bin/card/invoice/reimburse/updateinvoicestatus"
-	ArdInvoiceReimburseUpdatestatusbatchURL   = "/cgi-bin/card/invoice/reimburse/updatestatusbatch"
+	reimburseGetinvoiceinfoURL      = "/cgi-bin/card/invoice/reimburse/getinvoiceinfo"
+	reimburseGetinvoiceinfobatchURL = "/cgi-bin/card/invoice/reimburse/getinvoiceinfobatch"
+	reimburseUpdateinvoicestatusURL = "/cgi-bin/card/invoice/reimburse/updateinvoicestatus"
+	reimburseUpdatestatusbatchURL   = "/cgi-bin/card/invoice/reimburse/updatestatusbatch"
 )
 
 // GetInvoiceInfo 查询电子发票
@@ -22,7 +22,7 @@ func (s *Service) GetInvoiceInfo(ctx context.Context, cardID, encryptCode string
 		CardID:      cardID,
 		EncryptCode: encryptCode,
 	}
-	return client.PostAndUnmarshal[invoice.GetInvoiceInfoResponse](s.client, ctx, ArdInvoiceReimburseGetinvoiceinfoURL, req)
+	return client.PostAndUnmarshal[invoice.GetInvoiceInfoResponse](s.client, ctx, reimburseGetinvoiceinfoURL, req)
 }
 
 // GetInvoiceInfoBatch 批量查询电子发票
@@ -32,7 +32,7 @@ func (s *Service) GetInvoiceInfoBatch(ctx context.Context, itemList []invoice.In
 	req := &invoice.GetInvoiceInfoBatchRequest{
 		ItemList: itemList,
 	}
-	return client.PostAndUnmarshal[invoice.GetInvoiceInfoBatchResponse](s.client, ctx, ArdInvoiceReimburseGetinvoiceinfobatchURL, req)
+	return client.PostAndUnmarshal[invoice.GetInvoiceInfoBatchResponse](s.client, ctx, reimburseGetinvoiceinfobatchURL, req)
 }
 
 // UpdateInvoiceStatus 更新发票状态
@@ -44,7 +44,7 @@ func (s *Service) UpdateInvoiceStatus(ctx context.Context, cardID, encryptCode s
 		EncryptCode:     encryptCode,
 		ReimburseStatus: status,
 	}
-	_, err := client.PostAndUnmarshal[invoice.GetInvoiceInfoResponse](s.client, ctx, ArdInvoiceReimburseUpdateinvoicestatusURL, req)
+	_, err := client.PostAndUnmarshal[invoice.GetInvoiceInfoResponse](s.client, ctx, reimburseUpdateinvoicestatusURL, req)
 	return err
 }
 
@@ -58,6 +58,6 @@ func (s *Service) UpdateStatusBatch(ctx context.Context, openID string, status i
 		ReimburseStatus: status,
 		InvoiceList:     invoiceList,
 	}
-	_, err := client.PostAndUnmarshal[invoice.GetInvoiceInfoResponse](s.client, ctx, ArdInvoiceReimburseUpdatestatusbatchURL, req)
+	_, err := client.PostAndUnmarshal[invoice.GetInvoiceInfoResponse](s.client, ctx, reimburseUpdatestatusbatchURL, req)
 	return err
 }

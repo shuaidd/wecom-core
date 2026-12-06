@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	XmailUseroptionGetURL    = "/cgi-bin/exmail/useroption/get"
-	XmailUseroptionUpdateURL = "/cgi-bin/exmail/useroption/update"
+	useroptionGetURL    = "/cgi-bin/exmail/useroption/get"
+	useroptionUpdateURL = "/cgi-bin/exmail/useroption/update"
 )
 
 // GetUserOption 获取用户功能属性
@@ -17,7 +17,7 @@ const (
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95851
 func (s *Service) GetUserOption(ctx context.Context, req *email.GetUserOptionRequest) (*email.GetUserOptionResponse, error) {
-	return client.PostAndUnmarshal[email.GetUserOptionResponse](s.client, ctx, XmailUseroptionGetURL, req)
+	return client.PostAndUnmarshal[email.GetUserOptionResponse](s.client, ctx, useroptionGetURL, req)
 }
 
 // UpdateUserOption 更改用户功能属性
@@ -25,5 +25,5 @@ func (s *Service) GetUserOption(ctx context.Context, req *email.GetUserOptionReq
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95852
 func (s *Service) UpdateUserOption(ctx context.Context, req *email.UpdateUserOptionRequest) (*email.UpdateUserOptionResponse, error) {
-	return client.PostAndUnmarshal[email.UpdateUserOptionResponse](s.client, ctx, XmailUseroptionUpdateURL, req)
+	return client.PostAndUnmarshal[email.UpdateUserOptionResponse](s.client, ctx, useroptionUpdateURL, req)
 }

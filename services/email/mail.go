@@ -8,9 +8,9 @@ import (
 )
 
 const (
-	XmailAppGetMailListURL  = "/cgi-bin/exmail/app/get_mail_list"
-	XmailAppReadMailURL     = "/cgi-bin/exmail/app/read_mail"
-	XmailMailGetNewcountURL = "/cgi-bin/exmail/mail/get_newcount"
+	appGetMailListURL  = "/cgi-bin/exmail/app/get_mail_list"
+	appReadMailURL     = "/cgi-bin/exmail/app/read_mail"
+	mailGetNewcountURL = "/cgi-bin/exmail/mail/get_newcount"
 )
 
 // GetNewCount 获取邮件未读数
@@ -18,7 +18,7 @@ const (
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95845
 func (s *Service) GetNewCount(ctx context.Context, req *email.GetNewCountRequest) (*email.GetNewCountResponse, error) {
-	return client.PostAndUnmarshal[email.GetNewCountResponse](s.client, ctx, XmailMailGetNewcountURL, req)
+	return client.PostAndUnmarshal[email.GetNewCountResponse](s.client, ctx, mailGetNewcountURL, req)
 }
 
 // GetMailList 获取收件箱邮件列表
@@ -27,7 +27,7 @@ func (s *Service) GetNewCount(ctx context.Context, req *email.GetNewCountRequest
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95846
 func (s *Service) GetMailList(ctx context.Context, req *email.GetMailListRequest) (*email.GetMailListResponse, error) {
-	return client.PostAndUnmarshal[email.GetMailListResponse](s.client, ctx, XmailAppGetMailListURL, req)
+	return client.PostAndUnmarshal[email.GetMailListResponse](s.client, ctx, appGetMailListURL, req)
 }
 
 // ReadMail 获取邮件内容
@@ -35,5 +35,5 @@ func (s *Service) GetMailList(ctx context.Context, req *email.GetMailListRequest
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95847
 func (s *Service) ReadMail(ctx context.Context, req *email.ReadMailRequest) (*email.ReadMailResponse, error) {
-	return client.PostAndUnmarshal[email.ReadMailResponse](s.client, ctx, XmailAppReadMailURL, req)
+	return client.PostAndUnmarshal[email.ReadMailResponse](s.client, ctx, appReadMailURL, req)
 }

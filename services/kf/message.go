@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	FSendMsgOnEventURL = "/cgi-bin/kf/send_msg_on_event"
-	FSendMsgURL        = "/cgi-bin/kf/send_msg"
+	kfSendMsgOnEventURL = "/cgi-bin/kf/send_msg_on_event"
+	kfSendMsgURL        = "/cgi-bin/kf/send_msg"
 )
 
 // SendMsg 发送消息
@@ -18,7 +18,7 @@ const (
 // 支持发送消息类型:文本、图片、语音、视频、文件、图文、小程序、菜单消息、地理位置、获客链接
 // 文档: https://developer.work.weixin.qq.com/document/path/94677
 func (s *Service) SendMsg(ctx context.Context, req *kf.SendMsgRequest) (*kf.SendMsgResponse, error) {
-	return client.PostAndUnmarshal[kf.SendMsgResponse](s.client, ctx, FSendMsgURL, req)
+	return client.PostAndUnmarshal[kf.SendMsgResponse](s.client, ctx, kfSendMsgURL, req)
 }
 
 // SendMsgOnEvent 发送欢迎语等事件响应消息
@@ -26,5 +26,5 @@ func (s *Service) SendMsg(ctx context.Context, req *kf.SendMsgRequest) (*kf.Send
 // 开发者可以此code为凭证,调用该接口给用户发送相应事件场景下的消息
 // 文档: https://developer.work.weixin.qq.com/document/path/94698
 func (s *Service) SendMsgOnEvent(ctx context.Context, req *kf.SendMsgOnEventRequest) (*kf.SendMsgOnEventResponse, error) {
-	return client.PostAndUnmarshal[kf.SendMsgOnEventResponse](s.client, ctx, FSendMsgOnEventURL, req)
+	return client.PostAndUnmarshal[kf.SendMsgOnEventResponse](s.client, ctx, kfSendMsgOnEventURL, req)
 }

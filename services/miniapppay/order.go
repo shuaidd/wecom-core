@@ -9,20 +9,20 @@ import (
 )
 
 const (
-	IniapppayCloseOrderURL  = "/cgi-bin/miniapppay/close_order"
-	IniapppayCreateOrderURL = "/cgi-bin/miniapppay/create_order"
-	IniapppayGetOrderURL    = "/cgi-bin/miniapppay/get_order"
+	miniapppayCloseOrderURL  = "/cgi-bin/miniapppay/close_order"
+	miniapppayCreateOrderURL = "/cgi-bin/miniapppay/create_order"
+	miniapppayGetOrderURL    = "/cgi-bin/miniapppay/get_order"
 )
 
 func (s *Service) CreateOrder(ctx context.Context, req *miniapppay.CreateOrderRequest) (*miniapppay.CreateOrderResponse, error) {
-	return client.PostAndUnmarshal[miniapppay.CreateOrderResponse](s.client, ctx, IniapppayCreateOrderURL, req)
+	return client.PostAndUnmarshal[miniapppay.CreateOrderResponse](s.client, ctx, miniapppayCreateOrderURL, req)
 }
 
 func (s *Service) GetOrder(ctx context.Context, req *miniapppay.GetOrderRequest) (*miniapppay.GetOrderResponse, error) {
-	return client.PostAndUnmarshal[miniapppay.GetOrderResponse](s.client, ctx, IniapppayGetOrderURL, req)
+	return client.PostAndUnmarshal[miniapppay.GetOrderResponse](s.client, ctx, miniapppayGetOrderURL, req)
 }
 
 func (s *Service) CloseOrder(ctx context.Context, req *miniapppay.CloseOrderRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, IniapppayCloseOrderURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, miniapppayCloseOrderURL, req)
 	return err
 }

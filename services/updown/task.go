@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	OrpgroupGetresultURL = "/cgi-bin/corpgroup/getresult"
+	corpgroupGetresultURL = "/cgi-bin/corpgroup/getresult"
 )
 
 // GetTaskResult 获取异步任务结果
@@ -18,5 +18,5 @@ func (s *Service) GetTaskResult(ctx context.Context, jobID string) (*updown.GetT
 	query := url.Values{}
 	query.Set("jobid", jobID)
 
-	return client.GetAndUnmarshal[updown.GetTaskResultResponse](s.client, ctx, OrpgroupGetresultURL, query)
+	return client.GetAndUnmarshal[updown.GetTaskResultResponse](s.client, ctx, corpgroupGetresultURL, query)
 }

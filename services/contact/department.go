@@ -10,18 +10,18 @@ import (
 )
 
 const (
-	EpartmentCreateURL     = "/cgi-bin/department/create"
-	EpartmentDeleteURL     = "/cgi-bin/department/delete"
-	EpartmentGetURL        = "/cgi-bin/department/get"
-	EpartmentListURL       = "/cgi-bin/department/list"
-	EpartmentSimplelistURL = "/cgi-bin/department/simplelist"
-	EpartmentUpdateURL     = "/cgi-bin/department/update"
+	departmentCreateURL     = "/cgi-bin/department/create"
+	departmentDeleteURL     = "/cgi-bin/department/delete"
+	departmentGetURL        = "/cgi-bin/department/get"
+	departmentListURL       = "/cgi-bin/department/list"
+	departmentSimplelistURL = "/cgi-bin/department/simplelist"
+	departmentUpdateURL     = "/cgi-bin/department/update"
 )
 
 // CreateDepartment 创建部门
 // 文档: https://developer.work.weixin.qq.com/document/path/90205
 func (s *Service) CreateDepartment(ctx context.Context, req *contact.CreateDepartmentRequest) (int, error) {
-	result, err := client.PostAndUnmarshal[contact.CreateDepartmentResponse](s.client, ctx, EpartmentCreateURL, req)
+	result, err := client.PostAndUnmarshal[contact.CreateDepartmentResponse](s.client, ctx, departmentCreateURL, req)
 	if err != nil {
 		return 0, err
 	}
@@ -32,7 +32,7 @@ func (s *Service) CreateDepartment(ctx context.Context, req *contact.CreateDepar
 // UpdateDepartment 更新部门
 // 文档: https://developer.work.weixin.qq.com/document/path/90206
 func (s *Service) UpdateDepartment(ctx context.Context, req *contact.UpdateDepartmentRequest) error {
-	_, err := client.PostAndUnmarshal[contact.UpdateDepartmentResponse](s.client, ctx, EpartmentUpdateURL, req)
+	_, err := client.PostAndUnmarshal[contact.UpdateDepartmentResponse](s.client, ctx, departmentUpdateURL, req)
 	return err
 }
 
@@ -42,7 +42,7 @@ func (s *Service) DeleteDepartment(ctx context.Context, id int) error {
 	query := url.Values{}
 	query.Set("id", fmt.Sprintf("%d", id))
 
-	_, err := client.GetAndUnmarshal[contact.DeleteDepartmentResponse](s.client, ctx, EpartmentDeleteURL, query)
+	_, err := client.GetAndUnmarshal[contact.DeleteDepartmentResponse](s.client, ctx, departmentDeleteURL, query)
 	return err
 }
 
@@ -55,7 +55,7 @@ func (s *Service) ListDepartments(ctx context.Context, id int) ([]contact.Depart
 		query.Set("id", fmt.Sprintf("%d", id))
 	}
 
-	result, err := client.GetAndUnmarshal[contact.ListDepartmentsResponse](s.client, ctx, EpartmentListURL, query)
+	result, err := client.GetAndUnmarshal[contact.ListDepartmentsResponse](s.client, ctx, departmentListURL, query)
 	if err != nil {
 		return nil, err
 	}
@@ -69,7 +69,7 @@ func (s *Service) GetDepartment(ctx context.Context, id int) (*contact.Departmen
 	query := url.Values{}
 	query.Set("id", fmt.Sprintf("%d", id))
 
-	result, err := client.GetAndUnmarshal[contact.GetDepartmentResponse](s.client, ctx, EpartmentGetURL, query)
+	result, err := client.GetAndUnmarshal[contact.GetDepartmentResponse](s.client, ctx, departmentGetURL, query)
 	if err != nil {
 		return nil, err
 	}
@@ -85,7 +85,7 @@ func (s *Service) ListSimpleDepartments(ctx context.Context, id int) ([]contact.
 		query.Set("id", fmt.Sprintf("%d", id))
 	}
 
-	result, err := client.GetAndUnmarshal[contact.ListSimpleDepartmentsResponse](s.client, ctx, EpartmentSimplelistURL, query)
+	result, err := client.GetAndUnmarshal[contact.ListSimpleDepartmentsResponse](s.client, ctx, departmentSimplelistURL, query)
 	if err != nil {
 		return nil, err
 	}

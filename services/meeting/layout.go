@@ -9,21 +9,21 @@ import (
 )
 
 const (
-	EetingAdvancedLayoutAddURL           = "/cgi-bin/meeting/advanced_layout/add"
-	EetingAdvancedLayoutApplyURL         = "/cgi-bin/meeting/advanced_layout/apply"
-	EetingAdvancedLayoutBatchDeleteURL   = "/cgi-bin/meeting/advanced_layout/batch_delete"
-	EetingAdvancedLayoutGetUserLayoutURL = "/cgi-bin/meeting/advanced_layout/get_user_layout"
-	EetingAdvancedLayoutListURL          = "/cgi-bin/meeting/advanced_layout/list"
-	EetingAdvancedLayoutUpdateURL        = "/cgi-bin/meeting/advanced_layout/update"
-	EetingLayoutAddBackgroundURL         = "/cgi-bin/meeting/layout/add_background"
-	EetingLayoutAddURL                   = "/cgi-bin/meeting/layout/add"
-	EetingLayoutBatchDeleteBackgroundURL = "/cgi-bin/meeting/layout/batch_delete_background"
-	EetingLayoutDeleteBackgroundURL      = "/cgi-bin/meeting/layout/delete_background"
-	EetingLayoutListBackgroundURL        = "/cgi-bin/meeting/layout/list_background"
-	EetingLayoutListTemplateURL          = "/cgi-bin/meeting/layout/list_template"
-	EetingLayoutSetDefaultBackgroundURL  = "/cgi-bin/meeting/layout/set_default_background"
-	EetingLayoutSetDefaultURL            = "/cgi-bin/meeting/layout/set_default"
-	EetingLayoutUpdateURL                = "/cgi-bin/meeting/layout/update"
+	advancedLayoutAddURL           = "/cgi-bin/meeting/advanced_layout/add"
+	advancedLayoutApplyURL         = "/cgi-bin/meeting/advanced_layout/apply"
+	advancedLayoutBatchDeleteURL   = "/cgi-bin/meeting/advanced_layout/batch_delete"
+	advancedLayoutGetUserLayoutURL = "/cgi-bin/meeting/advanced_layout/get_user_layout"
+	advancedLayoutListURL          = "/cgi-bin/meeting/advanced_layout/list"
+	advancedLayoutUpdateURL        = "/cgi-bin/meeting/advanced_layout/update"
+	layoutAddBackgroundURL         = "/cgi-bin/meeting/layout/add_background"
+	layoutAddURL                   = "/cgi-bin/meeting/layout/add"
+	layoutBatchDeleteBackgroundURL = "/cgi-bin/meeting/layout/batch_delete_background"
+	layoutDeleteBackgroundURL      = "/cgi-bin/meeting/layout/delete_background"
+	layoutListBackgroundURL        = "/cgi-bin/meeting/layout/list_background"
+	layoutListTemplateURL          = "/cgi-bin/meeting/layout/list_template"
+	layoutSetDefaultBackgroundURL  = "/cgi-bin/meeting/layout/set_default_background"
+	layoutSetDefaultURL            = "/cgi-bin/meeting/layout/set_default"
+	layoutUpdateURL                = "/cgi-bin/meeting/layout/update"
 )
 
 // ==================== 布局管理相关接口 ====================
@@ -35,7 +35,7 @@ func (s *Service) ListLayout(ctx context.Context, meetingID string) (*meeting.Li
 	req := &meeting.ListLayoutRequest{
 		MeetingID: meetingID,
 	}
-	return client.PostAndUnmarshal[meeting.ListLayoutResponse](s.client, ctx, EetingAdvancedLayoutListURL, req)
+	return client.PostAndUnmarshal[meeting.ListLayoutResponse](s.client, ctx, advancedLayoutListURL, req)
 }
 
 // AddBasicLayout 添加会议基础布局
@@ -43,7 +43,7 @@ func (s *Service) ListLayout(ctx context.Context, meetingID string) (*meeting.Li
 // 一场会议最多添加10个布局
 // 文档: https://developer.work.weixin.qq.com/document/path/93629
 func (s *Service) AddBasicLayout(ctx context.Context, req *meeting.AddBasicLayoutRequest) (*meeting.AddBasicLayoutResponse, error) {
-	return client.PostAndUnmarshal[meeting.AddBasicLayoutResponse](s.client, ctx, EetingLayoutAddURL, req)
+	return client.PostAndUnmarshal[meeting.AddBasicLayoutResponse](s.client, ctx, layoutAddURL, req)
 }
 
 // AddAdvancedLayout 添加会议高级布局
@@ -52,14 +52,14 @@ func (s *Service) AddBasicLayout(ctx context.Context, req *meeting.AddBasicLayou
 // 注意：高级布局目前仅支持 H.323/SIP 会议室终端
 // 文档: https://developer.work.weixin.qq.com/document/path/93630
 func (s *Service) AddAdvancedLayout(ctx context.Context, req *meeting.AddAdvancedLayoutRequest) (*meeting.AddAdvancedLayoutResponse, error) {
-	return client.PostAndUnmarshal[meeting.AddAdvancedLayoutResponse](s.client, ctx, EetingAdvancedLayoutAddURL, req)
+	return client.PostAndUnmarshal[meeting.AddAdvancedLayoutResponse](s.client, ctx, advancedLayoutAddURL, req)
 }
 
 // UpdateBasicLayout 修改会议基础布局
 // 根据布局ID对设置好的会议基础布局进行修改
 // 文档: https://developer.work.weixin.qq.com/document/path/93631
 func (s *Service) UpdateBasicLayout(ctx context.Context, req *meeting.UpdateBasicLayoutRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingLayoutUpdateURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, layoutUpdateURL, req)
 	return err
 }
 
@@ -70,7 +70,7 @@ func (s *Service) UpdateBasicLayout(ctx context.Context, req *meeting.UpdateBasi
 // 注意：高级布局目前仅支持 H.323/SIP 会议室终端
 // 文档: https://developer.work.weixin.qq.com/document/path/93632
 func (s *Service) UpdateAdvancedLayout(ctx context.Context, req *meeting.UpdateAdvancedLayoutRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingAdvancedLayoutUpdateURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, advancedLayoutUpdateURL, req)
 	return err
 }
 
@@ -81,7 +81,7 @@ func (s *Service) UpdateAdvancedLayout(ctx context.Context, req *meeting.UpdateA
 // 注意：高级布局目前仅支持 H.323/SIP 会议室终端
 // 文档: https://developer.work.weixin.qq.com/document/path/93633
 func (s *Service) BatchDeleteLayout(ctx context.Context, req *meeting.BatchDeleteLayoutRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingAdvancedLayoutBatchDeleteURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, advancedLayoutBatchDeleteURL, req)
 	return err
 }
 
@@ -89,7 +89,7 @@ func (s *Service) BatchDeleteLayout(ctx context.Context, req *meeting.BatchDelet
 // 对API成功预定的会议设置默认布局
 // 文档: https://developer.work.weixin.qq.com/document/path/93634
 func (s *Service) SetDefaultLayout(ctx context.Context, req *meeting.SetDefaultLayoutRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingLayoutSetDefaultURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, layoutSetDefaultURL, req)
 	return err
 }
 
@@ -99,7 +99,7 @@ func (s *Service) SetDefaultLayout(ctx context.Context, req *meeting.SetDefaultL
 // 注意：高级布局应用到指定成员目前仅支持 H.323/SIP 会议室终端
 // 文档: https://developer.work.weixin.qq.com/document/path/93635
 func (s *Service) ApplyAdvancedLayout(ctx context.Context, req *meeting.ApplyAdvancedLayoutRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingAdvancedLayoutApplyURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, advancedLayoutApplyURL, req)
 	return err
 }
 
@@ -109,14 +109,14 @@ func (s *Service) ApplyAdvancedLayout(ctx context.Context, req *meeting.ApplyAdv
 // 注意：高级布局目前仅支持 H.323/SIP 会议室终端
 // 文档: https://developer.work.weixin.qq.com/document/path/93636
 func (s *Service) GetUserLayout(ctx context.Context, req *meeting.GetUserLayoutRequest) (*meeting.GetUserLayoutResponse, error) {
-	return client.PostAndUnmarshal[meeting.GetUserLayoutResponse](s.client, ctx, EetingAdvancedLayoutGetUserLayoutURL, req)
+	return client.PostAndUnmarshal[meeting.GetUserLayoutResponse](s.client, ctx, advancedLayoutGetUserLayoutURL, req)
 }
 
 // ListLayoutTemplate 获取布局模板列表
 // 获取企业下所有的布局模板列表
 // 文档: https://developer.work.weixin.qq.com/document/path/93637
 func (s *Service) ListLayoutTemplate(ctx context.Context) (*meeting.ListLayoutTemplateResponse, error) {
-	return client.GetAndUnmarshal[meeting.ListLayoutTemplateResponse](s.client, ctx, EetingLayoutListTemplateURL, nil)
+	return client.GetAndUnmarshal[meeting.ListLayoutTemplateResponse](s.client, ctx, layoutListTemplateURL, nil)
 }
 
 // ==================== 背景管理相关接口 ====================
@@ -128,7 +128,7 @@ func (s *Service) ListBackground(ctx context.Context, meetingID string) (*meetin
 	req := &meeting.ListBackgroundRequest{
 		MeetingID: meetingID,
 	}
-	return client.PostAndUnmarshal[meeting.ListBackgroundResponse](s.client, ctx, EetingLayoutListBackgroundURL, req)
+	return client.PostAndUnmarshal[meeting.ListBackgroundResponse](s.client, ctx, layoutListBackgroundURL, req)
 }
 
 // AddBackground 添加会议背景
@@ -137,7 +137,7 @@ func (s *Service) ListBackground(ctx context.Context, meetingID string) (*meetin
 // 背景图片上传方式为异步上传，您可以通过订阅"素材上传结果"获取上传结果通知
 // 文档: https://developer.work.weixin.qq.com/document/path/93639
 func (s *Service) AddBackground(ctx context.Context, req *meeting.AddBackgroundRequest) (*meeting.AddBackgroundResponse, error) {
-	return client.PostAndUnmarshal[meeting.AddBackgroundResponse](s.client, ctx, EetingLayoutAddBackgroundURL, req)
+	return client.PostAndUnmarshal[meeting.AddBackgroundResponse](s.client, ctx, layoutAddBackgroundURL, req)
 }
 
 // DeleteBackground 删除会议背景
@@ -145,7 +145,7 @@ func (s *Service) AddBackground(ctx context.Context, req *meeting.AddBackgroundR
 // 正在被会议应用的背景无法删除，请先设置成其他背景或恢复成会议的默认黑色背景后再行删除
 // 文档: https://developer.work.weixin.qq.com/document/path/93640
 func (s *Service) DeleteBackground(ctx context.Context, req *meeting.DeleteBackgroundRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingLayoutDeleteBackgroundURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, layoutDeleteBackgroundURL, req)
 	return err
 }
 
@@ -154,7 +154,7 @@ func (s *Service) DeleteBackground(ctx context.Context, req *meeting.DeleteBackg
 // 正在被会议应用的背景无法删除，请先设置成其他背景或恢复成会议的默认黑色背景后再行删除
 // 文档: https://developer.work.weixin.qq.com/document/path/93641
 func (s *Service) BatchDeleteBackground(ctx context.Context, req *meeting.BatchDeleteBackgroundRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingLayoutBatchDeleteBackgroundURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, layoutBatchDeleteBackgroundURL, req)
 	return err
 }
 
@@ -162,6 +162,6 @@ func (s *Service) BatchDeleteBackground(ctx context.Context, req *meeting.BatchD
 // 对API成功预定的会议设置默认背景
 // 文档: https://developer.work.weixin.qq.com/document/path/93642
 func (s *Service) SetDefaultBackground(ctx context.Context, req *meeting.SetDefaultBackgroundRequest) error {
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingLayoutSetDefaultBackgroundURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, layoutSetDefaultBackgroundURL, req)
 	return err
 }

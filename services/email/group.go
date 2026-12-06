@@ -10,11 +10,11 @@ import (
 )
 
 const (
-	XmailGroupCreateURL = "/cgi-bin/exmail/group/create"
-	XmailGroupDeleteURL = "/cgi-bin/exmail/group/delete"
-	XmailGroupGetURL    = "/cgi-bin/exmail/group/get"
-	XmailGroupSearchURL = "/cgi-bin/exmail/group/search"
-	XmailGroupUpdateURL = "/cgi-bin/exmail/group/update"
+	groupCreateURL = "/cgi-bin/exmail/group/create"
+	groupDeleteURL = "/cgi-bin/exmail/group/delete"
+	groupGetURL    = "/cgi-bin/exmail/group/get"
+	groupSearchURL = "/cgi-bin/exmail/group/search"
+	groupUpdateURL = "/cgi-bin/exmail/group/update"
 )
 
 // CreateGroup 创建邮件群组
@@ -22,7 +22,7 @@ const (
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95838
 func (s *Service) CreateGroup(ctx context.Context, req *email.CreateGroupRequest) (*email.CreateGroupResponse, error) {
-	return client.PostAndUnmarshal[email.CreateGroupResponse](s.client, ctx, XmailGroupCreateURL, req)
+	return client.PostAndUnmarshal[email.CreateGroupResponse](s.client, ctx, groupCreateURL, req)
 }
 
 // GetGroup 获取邮件群组详情
@@ -32,7 +32,7 @@ func (s *Service) CreateGroup(ctx context.Context, req *email.CreateGroupRequest
 func (s *Service) GetGroup(ctx context.Context, groupID string) (*email.GetGroupResponse, error) {
 	query := url.Values{}
 	query.Set("groupid", groupID)
-	return client.GetAndUnmarshal[email.GetGroupResponse](s.client, ctx, XmailGroupGetURL, query)
+	return client.GetAndUnmarshal[email.GetGroupResponse](s.client, ctx, groupGetURL, query)
 }
 
 // UpdateGroup 更新邮件群组
@@ -41,7 +41,7 @@ func (s *Service) GetGroup(ctx context.Context, groupID string) (*email.GetGroup
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95840
 func (s *Service) UpdateGroup(ctx context.Context, req *email.UpdateGroupRequest) (*email.UpdateGroupResponse, error) {
-	return client.PostAndUnmarshal[email.UpdateGroupResponse](s.client, ctx, XmailGroupUpdateURL, req)
+	return client.PostAndUnmarshal[email.UpdateGroupResponse](s.client, ctx, groupUpdateURL, req)
 }
 
 // SearchGroup 模糊搜索邮件群组
@@ -54,7 +54,7 @@ func (s *Service) SearchGroup(ctx context.Context, fuzzy uint32, groupID string)
 	if groupID != "" {
 		query.Set("groupid", groupID)
 	}
-	return client.GetAndUnmarshal[email.SearchGroupResponse](s.client, ctx, XmailGroupSearchURL, query)
+	return client.GetAndUnmarshal[email.SearchGroupResponse](s.client, ctx, groupSearchURL, query)
 }
 
 // DeleteGroup 删除邮件群组
@@ -65,5 +65,5 @@ func (s *Service) DeleteGroup(ctx context.Context, groupID string) (*email.Delet
 	req := &email.DeleteGroupRequest{
 		GroupID: groupID,
 	}
-	return client.PostAndUnmarshal[email.DeleteGroupResponse](s.client, ctx, XmailGroupDeleteURL, req)
+	return client.PostAndUnmarshal[email.DeleteGroupResponse](s.client, ctx, groupDeleteURL, req)
 }

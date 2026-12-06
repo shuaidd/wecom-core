@@ -8,9 +8,9 @@ import (
 )
 
 const (
-	RGetFieldsURL = "/cgi-bin/hr/get_fields"
+	hrGetFieldsURL = "/cgi-bin/hr/get_fields"
 )
 
 func (s *Service) GetFields(ctx context.Context) (*hr.GetFieldsResponse, error) {
-	return client.GetAndUnmarshal[hr.GetFieldsResponse](s.client, ctx, RGetFieldsURL, nil)
+	return client.GetAndUnmarshal[hr.GetFieldsResponse](s.client, ctx, hrGetFieldsURL, nil)
 }

@@ -8,9 +8,9 @@ import (
 )
 
 const (
-	XmailVipBatchAddURL = "/cgi-bin/exmail/vip/batch_add"
-	XmailVipBatchDelURL = "/cgi-bin/exmail/vip/batch_del"
-	XmailVipListURL     = "/cgi-bin/exmail/vip/list"
+	vipBatchAddURL = "/cgi-bin/exmail/vip/batch_add"
+	vipBatchDelURL = "/cgi-bin/exmail/vip/batch_del"
+	vipListURL     = "/cgi-bin/exmail/vip/list"
 )
 
 // BatchAddVIP 分配高级功能账号
@@ -18,7 +18,7 @@ const (
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95848
 func (s *Service) BatchAddVIP(ctx context.Context, req *email.BatchAddVIPRequest) (*email.BatchAddVIPResponse, error) {
-	return client.PostAndUnmarshal[email.BatchAddVIPResponse](s.client, ctx, XmailVipBatchAddURL, req)
+	return client.PostAndUnmarshal[email.BatchAddVIPResponse](s.client, ctx, vipBatchAddURL, req)
 }
 
 // BatchDelVIP 取消高级功能账号
@@ -26,7 +26,7 @@ func (s *Service) BatchAddVIP(ctx context.Context, req *email.BatchAddVIPRequest
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95849
 func (s *Service) BatchDelVIP(ctx context.Context, req *email.BatchDelVIPRequest) (*email.BatchDelVIPResponse, error) {
-	return client.PostAndUnmarshal[email.BatchDelVIPResponse](s.client, ctx, XmailVipBatchDelURL, req)
+	return client.PostAndUnmarshal[email.BatchDelVIPResponse](s.client, ctx, vipBatchDelURL, req)
 }
 
 // ListVIP 获取高级功能账号列表
@@ -34,5 +34,5 @@ func (s *Service) BatchDelVIP(ctx context.Context, req *email.BatchDelVIPRequest
 //
 // 文档: https://developer.work.weixin.qq.com/document/path/95850
 func (s *Service) ListVIP(ctx context.Context, req *email.ListVIPRequest) (*email.ListVIPResponse, error) {
-	return client.PostAndUnmarshal[email.ListVIPResponse](s.client, ctx, XmailVipListURL, req)
+	return client.PostAndUnmarshal[email.ListVIPResponse](s.client, ctx, vipListURL, req)
 }

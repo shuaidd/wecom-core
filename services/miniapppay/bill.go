@@ -8,9 +8,9 @@ import (
 )
 
 const (
-	IniapppayGetBillURL = "/cgi-bin/miniapppay/get_bill"
+	miniapppayGetBillURL = "/cgi-bin/miniapppay/get_bill"
 )
 
 func (s *Service) GetBill(ctx context.Context, req *miniapppay.GetBillRequest) (*miniapppay.GetBillResponse, error) {
-	return client.PostAndUnmarshal[miniapppay.GetBillResponse](s.client, ctx, IniapppayGetBillURL, req)
+	return client.PostAndUnmarshal[miniapppay.GetBillResponse](s.client, ctx, miniapppayGetBillURL, req)
 }

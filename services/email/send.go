@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	sendEmailURL = "/cgi-bin/exmail/app/compose_send"
+	appComposeSendURL = "/cgi-bin/exmail/app/compose_send"
 )
 
 // SendEmail 发送邮件(支持普通邮件、日程邮件、会议邮件)
@@ -16,7 +16,7 @@ const (
 // 日程邮件: 需要填写schedule字段
 // 会议邮件: 需要同时填写schedule和meeting字段
 func (s *Service) SendEmail(ctx context.Context, req *email.SendEmailRequest) (*email.SendEmailResponse, error) {
-	return client.PostAndUnmarshal[email.SendEmailResponse](s.client, ctx, sendEmailURL, req)
+	return client.PostAndUnmarshal[email.SendEmailResponse](s.client, ctx, appComposeSendURL, req)
 }
 
 // SendNormalEmail 发送普通邮件

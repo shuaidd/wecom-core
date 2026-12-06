@@ -10,21 +10,21 @@ import (
 )
 
 const (
-	createPublicMailURL = "/cgi-bin/exmail/publicmail/create"
-	updatePublicMailURL = "/cgi-bin/exmail/publicmail/update"
-	deletePublicMailURL = "/cgi-bin/exmail/publicmail/delete"
-	getPublicMailURL    = "/cgi-bin/exmail/publicmail/get"
-	searchPublicMailURL = "/cgi-bin/exmail/publicmail/search"
+	publicmailCreateURL = "/cgi-bin/exmail/publicmail/create"
+	publicmailUpdateURL = "/cgi-bin/exmail/publicmail/update"
+	publicmailDeleteURL = "/cgi-bin/exmail/publicmail/delete"
+	publicmailGetURL    = "/cgi-bin/exmail/publicmail/get"
+	publicmailSearchURL = "/cgi-bin/exmail/publicmail/search"
 )
 
 // CreatePublicMail 创建公共邮箱
 func (s *Service) CreatePublicMail(ctx context.Context, req *email.CreatePublicMailRequest) (*email.CreatePublicMailResponse, error) {
-	return client.PostAndUnmarshal[email.CreatePublicMailResponse](s.client, ctx, createPublicMailURL, req)
+	return client.PostAndUnmarshal[email.CreatePublicMailResponse](s.client, ctx, publicmailCreateURL, req)
 }
 
 // UpdatePublicMail 更新公共邮箱
 func (s *Service) UpdatePublicMail(ctx context.Context, req *email.UpdatePublicMailRequest) (*email.UpdatePublicMailResponse, error) {
-	return client.PostAndUnmarshal[email.UpdatePublicMailResponse](s.client, ctx, updatePublicMailURL, req)
+	return client.PostAndUnmarshal[email.UpdatePublicMailResponse](s.client, ctx, publicmailUpdateURL, req)
 }
 
 // DeletePublicMail 删除公共邮箱
@@ -32,7 +32,7 @@ func (s *Service) DeletePublicMail(ctx context.Context, id uint32) (*email.Delet
 	req := &email.DeletePublicMailRequest{
 		ID: id,
 	}
-	return client.PostAndUnmarshal[email.DeletePublicMailResponse](s.client, ctx, deletePublicMailURL, req)
+	return client.PostAndUnmarshal[email.DeletePublicMailResponse](s.client, ctx, publicmailDeleteURL, req)
 }
 
 // GetPublicMail 获取公共邮箱详情
@@ -40,7 +40,7 @@ func (s *Service) GetPublicMail(ctx context.Context, idList []uint32) (*email.Ge
 	req := &email.GetPublicMailRequest{
 		IDList: idList,
 	}
-	return client.PostAndUnmarshal[email.GetPublicMailResponse](s.client, ctx, getPublicMailURL, req)
+	return client.PostAndUnmarshal[email.GetPublicMailResponse](s.client, ctx, publicmailGetURL, req)
 }
 
 // SearchPublicMail 模糊搜索公共邮箱
@@ -53,7 +53,7 @@ func (s *Service) SearchPublicMail(ctx context.Context, fuzzy uint32, emailKeywo
 		query.Set("email", emailKeyword)
 	}
 
-	return client.GetAndUnmarshal[email.SearchPublicMailResponse](s.client, ctx, searchPublicMailURL, query)
+	return client.GetAndUnmarshal[email.SearchPublicMailResponse](s.client, ctx, publicmailSearchURL, query)
 }
 
 // ListAllPublicMail 获取全部公共邮箱

@@ -9,13 +9,13 @@ import (
 )
 
 const (
-	EetingCancelURL               = "/cgi-bin/meeting/cancel"
-	EetingCheckDeviceInMeetingURL = "/cgi-bin/meeting/check_device_in_meeting"
-	EetingCreateURL               = "/cgi-bin/meeting/create"
-	EetingGetInfoURL              = "/cgi-bin/meeting/get_info"
-	EetingGetQualityURL           = "/cgi-bin/meeting/get_quality"
-	EetingGetUserMeetingidURL     = "/cgi-bin/meeting/get_user_meetingid"
-	EetingUpdateURL               = "/cgi-bin/meeting/update"
+	meetingCancelURL               = "/cgi-bin/meeting/cancel"
+	meetingCheckDeviceInMeetingURL = "/cgi-bin/meeting/check_device_in_meeting"
+	meetingCreateURL               = "/cgi-bin/meeting/create"
+	meetingGetInfoURL              = "/cgi-bin/meeting/get_info"
+	meetingGetQualityURL           = "/cgi-bin/meeting/get_quality"
+	meetingGetUserMeetingidURL     = "/cgi-bin/meeting/get_user_meetingid"
+	meetingUpdateURL               = "/cgi-bin/meeting/update"
 )
 
 // Service 预约会议高级管理服务
@@ -31,13 +31,13 @@ func NewService(c *client.Client) *Service {
 // Create 创建预约会议
 // 文档: https://developer.work.weixin.qq.com/document/path/93624
 func (s *Service) Create(ctx context.Context, req *reserve_meeting.CreateMeetingRequest) (*reserve_meeting.CreateMeetingResponse, error) {
-	return client.PostAndUnmarshal[reserve_meeting.CreateMeetingResponse](s.client, ctx, EetingCreateURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.CreateMeetingResponse](s.client, ctx, meetingCreateURL, req)
 }
 
 // Update 修改预约会议
 // 文档: https://developer.work.weixin.qq.com/document/path/93625
 func (s *Service) Update(ctx context.Context, req *reserve_meeting.UpdateMeetingRequest) error {
-	_, err := client.PostAndUnmarshal[reserve_meeting.UpdateMeetingResponse](s.client, ctx, EetingUpdateURL, req)
+	_, err := client.PostAndUnmarshal[reserve_meeting.UpdateMeetingResponse](s.client, ctx, meetingUpdateURL, req)
 	return err
 }
 
@@ -47,7 +47,7 @@ func (s *Service) Cancel(ctx context.Context, meetingID string) error {
 	req := &reserve_meeting.CancelMeetingRequest{
 		MeetingID: meetingID,
 	}
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingCancelURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, meetingCancelURL, req)
 	return err
 }
 
@@ -58,7 +58,7 @@ func (s *Service) CancelWithSubMeeting(ctx context.Context, meetingID, subMeetin
 		MeetingID:    meetingID,
 		SubMeetingID: subMeetingID,
 	}
-	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, EetingCancelURL, req)
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, meetingCancelURL, req)
 	return err
 }
 
@@ -68,7 +68,7 @@ func (s *Service) GetInfo(ctx context.Context, meetingID string) (*reserve_meeti
 	req := &reserve_meeting.GetMeetingInfoRequest{
 		MeetingID: meetingID,
 	}
-	return client.PostAndUnmarshal[reserve_meeting.GetMeetingInfoResponse](s.client, ctx, EetingGetInfoURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.GetMeetingInfoResponse](s.client, ctx, meetingGetInfoURL, req)
 }
 
 // GetInfoByCode 通过会议号获取会议详情
@@ -77,7 +77,7 @@ func (s *Service) GetInfoByCode(ctx context.Context, meetingCode string) (*reser
 	req := &reserve_meeting.GetMeetingInfoRequest{
 		MeetingCode: meetingCode,
 	}
-	return client.PostAndUnmarshal[reserve_meeting.GetMeetingInfoResponse](s.client, ctx, EetingGetInfoURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.GetMeetingInfoResponse](s.client, ctx, meetingGetInfoURL, req)
 }
 
 // GetSubMeetingInfo 获取周期性子会议详情
@@ -87,23 +87,23 @@ func (s *Service) GetSubMeetingInfo(ctx context.Context, meetingID, subMeetingID
 		MeetingID:    meetingID,
 		SubMeetingID: subMeetingID,
 	}
-	return client.PostAndUnmarshal[reserve_meeting.GetMeetingInfoResponse](s.client, ctx, EetingGetInfoURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.GetMeetingInfoResponse](s.client, ctx, meetingGetInfoURL, req)
 }
 
 // GetUserMeetingIDs 获取成员会议ID列表
 // 文档: https://developer.work.weixin.qq.com/document/path/93854
 func (s *Service) GetUserMeetingIDs(ctx context.Context, req *reserve_meeting.GetUserMeetingIDsRequest) (*reserve_meeting.GetUserMeetingIDsResponse, error) {
-	return client.PostAndUnmarshal[reserve_meeting.GetUserMeetingIDsResponse](s.client, ctx, EetingGetUserMeetingidURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.GetUserMeetingIDsResponse](s.client, ctx, meetingGetUserMeetingidURL, req)
 }
 
 // CheckDeviceInMeeting 获取成员设备是否入会
 // 文档: https://developer.work.weixin.qq.com/document/path/95026
 func (s *Service) CheckDeviceInMeeting(ctx context.Context, req *reserve_meeting.CheckDeviceInMeetingRequest) (*reserve_meeting.CheckDeviceInMeetingResponse, error) {
-	return client.PostAndUnmarshal[reserve_meeting.CheckDeviceInMeetingResponse](s.client, ctx, EetingCheckDeviceInMeetingURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.CheckDeviceInMeetingResponse](s.client, ctx, meetingCheckDeviceInMeetingURL, req)
 }
 
 // GetQuality 获取会议健康度
 // 文档: https://developer.work.weixin.qq.com/document/path/94060
 func (s *Service) GetQuality(ctx context.Context, req *reserve_meeting.GetQualityRequest) (*reserve_meeting.GetQualityResponse, error) {
-	return client.PostAndUnmarshal[reserve_meeting.GetQualityResponse](s.client, ctx, EetingGetQualityURL, req)
+	return client.PostAndUnmarshal[reserve_meeting.GetQualityResponse](s.client, ctx, meetingGetQualityURL, req)
 }

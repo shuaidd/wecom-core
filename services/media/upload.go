@@ -15,8 +15,8 @@ import (
 )
 
 const (
-	EdiaGetUploadByUrlResultURL = "/cgi-bin/media/get_upload_by_url_result"
-	EdiaUploadByUrlURL          = "/cgi-bin/media/upload_by_url"
+	mediaGetUploadByUrlResultURL = "/cgi-bin/media/get_upload_by_url_result"
+	mediaUploadByUrlURL          = "/cgi-bin/media/upload_by_url"
 )
 
 // UploadImage 上传图片
@@ -133,7 +133,7 @@ func (s *Service) GetJSSDKMedia(ctx context.Context, mediaID string) ([]byte, er
 // 生成异步上传任务，支持最高200M的大文件
 // 文档: https://developer.work.weixin.qq.com/document/path/96219
 func (s *Service) UploadByURL(ctx context.Context, req *media.UploadByURLRequest) (*media.UploadByURLResponse, error) {
-	return client.PostAndUnmarshal[media.UploadByURLResponse](s.client, ctx, EdiaUploadByUrlURL, req)
+	return client.PostAndUnmarshal[media.UploadByURLResponse](s.client, ctx, mediaUploadByUrlURL, req)
 }
 
 // GetUploadByURLResult 查询异步上传任务结果
@@ -142,5 +142,5 @@ func (s *Service) GetUploadByURLResult(ctx context.Context, jobID string) (*medi
 	req := &media.GetUploadByURLResultRequest{
 		JobID: jobID,
 	}
-	return client.PostAndUnmarshal[media.GetUploadByURLResultResponse](s.client, ctx, EdiaGetUploadByUrlResultURL, req)
+	return client.PostAndUnmarshal[media.GetUploadByURLResultResponse](s.client, ctx, mediaGetUploadByUrlResultURL, req)
 }
