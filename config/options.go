@@ -54,12 +54,23 @@ func registerAgent(c *Config, agent *AgentConfig) {
 		c.Agents = make(map[string]*AgentConfig)
 	}
 
-	// 同时支持通过名称和ID查找
+	// 同时注册名称和ID两个key，便于按名称或ID查找
+	primaryKey := ""
 	if agent.AgentName != "" {
 		c.Agents[agent.AgentName] = agent
+		primaryKey = agent.AgentName
 	}
 	if agent.AgentID > 0 {
-		c.Agents[fmt.Sprintf("%d", agent.AgentID)] = agent
+		idKey := fmt.Sprintf("%d", agent.AgentID)
+		c.Agents[idKey] = agent
+		if primaryKey == "" {
+			primaryKey = idKey
+		}
+	}
+
+	// 第一个注册的应用作为默认应用（未指定应用上下文时使用）
+	if c.defaultAgentKey == "" && primaryKey != "" {
+		c.defaultAgentKey = primaryKey
 	}
 }
 

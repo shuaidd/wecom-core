@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"sync"
 	"time"
 
@@ -45,6 +46,8 @@ type TokenManager struct {
 	refreshLocks map[string]*sync.Mutex
 	// refreshLocksMapLock 保护refreshLocks map的锁
 	refreshLocksMapLock sync.Mutex
+	// defaultAgentKey 默认应用key，GetTokenByAgent/RefreshTokenByAgent 传空时使用
+	defaultAgentKey string
 }
 
 // AgentInfo 应用信息
@@ -71,6 +74,11 @@ func NewTokenManager(corpID, baseURL string, c cache.Cache, log logger.Logger) *
 		refreshLocks:        make(map[string]*sync.Mutex),
 		refreshLocksMapLock: sync.Mutex{},
 	}
+}
+
+// SetDefaultAgent 设置默认应用。agentKey 为空时（即不通过 context 指定应用）将使用该应用。
+func (tm *TokenManager) SetDefaultAgent(agentKey string) {
+	tm.defaultAgentKey = agentKey
 }
 
 // RegisterAgent 注册应用
@@ -208,15 +216,9 @@ func (tm *TokenManager) RefreshTokenByAgent(ctx context.Context, agentKey string
 
 // getAgentSecret 获取应用的 secret
 func (tm *TokenManager) getAgentSecret(agentKey string) string {
-	// 如果 agentKey 为空，使用默认应用
+	// 未指定应用时，使用默认应用
 	if agentKey == "" {
-		// 如果只有一个应用，使用该应用
-		if len(tm.agents) == 1 {
-			for _, agent := range tm.agents {
-				return agent.Secret
-			}
-		}
-		return ""
+		agentKey = tm.defaultAgentKey
 	}
 
 	// 查找指定应用
@@ -224,15 +226,22 @@ func (tm *TokenManager) getAgentSecret(agentKey string) string {
 		return agent.Secret
 	}
 
+	// 兼容：未设置默认应用且只注册了一个应用时，使用该应用
+	if agentKey == "" && len(tm.agents) == 1 {
+		for _, agent := range tm.agents {
+			return agent.Secret
+		}
+	}
+
 	return ""
 }
 
 // fetchTokenFromAPI 从API获取token
 func (tm *TokenManager) fetchTokenFromAPI(ctx context.Context, secret string) (token string, expiresIn int, err error) {
-	url := fmt.Sprintf("%s/cgi-bin/gettoken?corpid=%s&corpsecret=%s",
-		tm.baseURL, tm.corpID, secret)
+	tokenURL := fmt.Sprintf("%s/cgi-bin/gettoken?corpid=%s&corpsecret=%s",
+		tm.baseURL, url.QueryEscape(tm.corpID), url.QueryEscape(secret))
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, tokenURL, nil)
 	if err != nil {
 		return "", 0, fmt.Errorf("failed to create request: %w", err)
 	}

@@ -173,12 +173,12 @@ func (c *Client) Do(ctx context.Context, req *Request) (*Response, error) {
 				return fmt.Errorf("failed to get access token: %w", err)
 			}
 
-			// 3. 添加 token 到请求
-			req.AddQuery("access_token", token)
+			// 3. 添加 token 到请求（Set 覆盖旧值，重试时不会累积重复参数）
+			req.SetQuery("access_token", token)
 		}
 
 		if c.debug {
-			req.AddQuery("debug", "1")
+			req.SetQuery("debug", "1")
 		}
 
 		// 4. 构建 HTTP 请求

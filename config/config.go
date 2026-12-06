@@ -80,6 +80,15 @@ type Config struct {
 
 	// 是否开启debug模式
 	Debug bool
+
+	// defaultAgentKey 默认应用的 key（第一个注册的应用）。
+	// 请求上下文中未指定应用时使用该应用获取 token。
+	defaultAgentKey string
+}
+
+// DefaultAgentKey 返回默认应用的 key（第一个注册的应用，优先使用名称作为 key）。
+func (c *Config) DefaultAgentKey() string {
+	return c.defaultAgentKey
 }
 
 // New 创建配置对象
@@ -162,15 +171,10 @@ func (c *Config) GetAgentByID(agentID int64) *AgentConfig {
 	return nil
 }
 
-// GetDefaultAgent 获取默认应用配置（用于向后兼容单应用模式）
+// GetDefaultAgent 获取默认应用配置（第一个注册的应用）
 func (c *Config) GetDefaultAgent() *AgentConfig {
-
-	// 如果只有一个应用，返回该应用
-	if len(c.Agents) == 1 {
-		for _, agent := range c.Agents {
-			return agent
-		}
+	if c.defaultAgentKey == "" {
+		return nil
 	}
-
-	return nil
+	return c.Agents[c.defaultAgentKey]
 }

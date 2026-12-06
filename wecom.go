@@ -156,6 +156,8 @@ func New(opts ...config.Option) (*Client, error) {
 			}
 			tokenManager.RegisterAgent(key, corpId, agentCfg.AgentID, agentCfg.Secret)
 		}
+		// 设置默认应用（第一个注册的应用），未指定应用上下文时使用
+		tokenManager.SetDefaultAgent(cfg.DefaultAgentKey())
 	}
 
 	// 5. 创建重试策略

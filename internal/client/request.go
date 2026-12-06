@@ -51,6 +51,13 @@ func (r *Request) AddQuery(key, value string) *Request {
 	return r
 }
 
+// SetQuery 设置查询参数（覆盖同名参数的旧值）
+// 同一个 Request 对象跨重试复用时，token 等参数应使用本方法，避免重复累积
+func (r *Request) SetQuery(key, value string) *Request {
+	r.Query.Set(key, value)
+	return r
+}
+
 // SetBody 设置请求体
 func (r *Request) SetBody(body any) *Request {
 	r.Body = body
