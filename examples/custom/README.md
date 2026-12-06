@@ -74,7 +74,7 @@ func main() {
     // 1. 创建客户端
     client, err := wecom.New(
         config.WithCorpID("your_corp_id"),
-        config.WithCorpSecret("your_corp_secret"),
+        config.WithAgent("app", 1000001, "your_corp_secret", "应用描述"),
     )
     if err != nil {
         log.Fatal(err)
@@ -248,7 +248,7 @@ result, err := wecom.CustomGetAndUnmarshal[MyResponse](client, ctx, "/path", nil
 ```go
 client, err := wecom.New(
     config.WithCorpID("your_corp_id"),
-    config.WithCorpSecret("your_corp_secret"),
+    config.WithAgent("app", 1000001, "your_corp_secret", "应用描述"),
     config.WithDebug(true),  // 开启 Debug 模式
 )
 ```

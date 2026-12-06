@@ -128,7 +128,7 @@ func (l *MyLogger) Error(msg string, fields ...logger.Field) {}
 // 使用自定义 Logger
 client, err := wecom.New(
     config.WithCorpID("your_corp_id"),
-    config.WithCorpSecret("your_corp_secret"),
+    config.WithAgent("app", 1000001, "your_corp_secret", "应用描述"),
     config.WithLogger(&MyLogger{}),
 )
 ```
@@ -154,7 +154,7 @@ func (c *MyCache) Delete(ctx context.Context, key string) error {
 // 使用自定义 Cache
 client, err := wecom.New(
     config.WithCorpID("your_corp_id"),
-    config.WithCorpSecret("your_corp_secret"),
+    config.WithAgent("app", 1000001, "your_corp_secret", "应用描述"),
     config.WithCache(&MyCache{}),
 )
 ```

@@ -142,6 +142,11 @@ When implementing new WeCom API modules:
    - Logging: client handles logging, don't add redundant logs
    - Token management: client handles automatically, don't manually manage
    - **Always use `client.PostAndUnmarshal` or `client.GetAndUnmarshal`** - never call `s.client.Post` or `s.client.Get` directly
+   - **URL 常量**: 非导出驼峰, 基于 API 路径派生并放在包级 const 块,
+     如 `/cgi-bin/user/create` → `userCreateURL`; 不要导出, 不要截取模块名做前缀
+   - **查询参数**: 简单的固定参数用 `client.BuildQuery("userid", userID)` 构建
+     (bool 自动转 1/0, 整数无需 fmt.Sprintf); 条件/循环动态参数仍用 url.Values
+   - **构造函数**: 统一命名 `NewService(c *client.Client)`
 
 <!-- 5. **Update documentation**:
    - **IMPORTANT**: After completing API integration, MUST update `README.md` to document the new service and its usage
@@ -178,12 +183,30 @@ Default is in-memory cache (`internal/auth/memory_cache.go`) suitable for single
 
 ## Important Context
 
-- **Go Version**: 1.25.0
+- **Go Version**: 1.23（以 go.mod 为准）
 - **WeCom API**: All endpoints use HTTPS + JSON, require access_token, return unified error format
 - **Token Lifetime**: 7200 seconds (2 hours), SDK refreshes 5 minutes early
 - **Error Codes**: errcode=0 is success, non-zero indicates error (see `internal/errors/`)
 - **Rate Limiting**: WeCom enforces API rate limits, SDK auto-retries with backoff on errcode 45009
 - **Module Organization**: Services are split by functionality - large modules like contact have multiple files (user.go, department.go, tag.go, etc.)
+- **换行符**: 仓库内统一 LF（见 .gitattributes），Windows 检出请勿手动改行尾
+- **测试**: `go test ./...` 全绿；`tests/` 是需要真实凭证的集成测试，
+  默认整包跳过，设 `WECOM_INTEGRATION=1` 并配置 .env 才会执行
+- **CI**: push/PR 到 main 时跑 gofmt 检查 + go vet + build + 单测
+
+## Current Implementation Status (Updated 2026-12)
+
+Completed (28 service modules, all registered in wecom.go):
+Core framework (client, auth, retry, errors), Contact, OAuth, QRCode, IP, UpDown,
+CorpGroup, Security, Agent, Media, Invoice, ExternalContact, KF, Email, Wedoc,
+Meeting, MeetingRoom, ReserveMeeting, Webinar, Message (send/recall/appchat/
+template_card/school_notice), Calendar, Checkin, Approval, ExternalPay, HR,
+MiniAppPay, Journal, Wedrive
+
+未接入 Client 的独立模块:
+- `services/living`（直播,已实现,待注册到 wecom.Client）
+- `services/callback`（回调解析,包级函数 ParseByEvent 等,无 Service）
+- `services/payment`（微信支付商户 API,独立构造函数,XML 证书请求）
 
 ## Current Implementation Status
 

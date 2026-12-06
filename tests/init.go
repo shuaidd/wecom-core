@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/joho/godotenv"
 	"github.com/shuaidd/wecom-core"
 	"github.com/shuaidd/wecom-core/config"
+	"github.com/shuaidd/wecom-core/pkg/cache"
 	"github.com/shuaidd/wecom-core/pkg/logger"
 	"github.com/shuaidd/wecom-core/types/common"
 )
@@ -20,12 +20,11 @@ type NoCache struct {
 }
 
 func (n *NoCache) Get(ctx context.Context, key string) (string, time.Time, error) {
-	expireAt, _ := time.Parse("2006-01-02 15:04:05", "2026-01-19 14:42:52")
-	return "RUFbN2gMw878NbFT2utpcrSvqI0QyJBqR5umxXNGnsGYd9RVviBvYoZf95KTqFngWBfYsl6ig-6iKDdyE1-07bOhYfBg2CuomAyzU71AlUoumloNQU4D6AEYEjODQxJI6S7rLzTfyZxhgSq705_ydrrHzJzzgHZqhSP0cS6El9nZ1qKyjNw3dsNVNoGvj_iUj5eCIhhm60udqkXludgniw", expireAt, nil
+	// NoCache 语义: 永远不命中缓存, 每次都从 API 获取新 token
+	return "", time.Time{}, cache.ErrCacheNotFound
 }
 
 func (n *NoCache) Set(ctx context.Context, key string, token string, expireAt time.Time) error {
-	fmt.Println(key, token, expireAt)
 	return nil
 }
 
@@ -104,14 +103,4 @@ func initByDirect() {
 		config.WithTimeout(20*time.Second),
 	)
 	fmt.Println("使用直联访问企微-初始化完成")
-}
-
-func init() {
-	godotenv.Load()
-	proxy := os.Getenv("proxy") == "true"
-	if proxy {
-		initByProxy()
-	} else {
-		initByDirect()
-	}
 }

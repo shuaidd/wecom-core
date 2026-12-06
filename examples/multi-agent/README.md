@@ -47,7 +47,7 @@ client, err := wecom.New(
 ```go
 client, err := wecom.New(
     config.WithCorpID("your_corp_id"),
-    config.WithCorpSecret("your_corp_secret"),
+    config.WithAgent("app", 1000001, "your_corp_secret", "应用描述"),
 )
 ```
 
