@@ -9,13 +9,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/shuaidd/wecom-core/internal/client"
 	"github.com/shuaidd/wecom-core/pkg/logger"
 	"github.com/shuaidd/wecom-core/types/payment"
 )
 
 type Service struct {
-	xmlClient *client.XMLClient
+	xmlClient *XMLClient
 	config    *Config
 	logger    logger.Logger
 }
@@ -29,7 +28,7 @@ type Config struct {
 }
 
 func NewService(cfg *Config, log logger.Logger) (*Service, error) {
-	xmlClient, err := client.NewXMLClient("https://api.mch.weixin.qq.com", cfg.CertPath, cfg.KeyPath, log)
+	xmlClient, err := NewXMLClient("https://api.mch.weixin.qq.com", cfg.CertPath, cfg.KeyPath, log)
 	if err != nil {
 		return nil, err
 	}

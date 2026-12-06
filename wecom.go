@@ -26,6 +26,7 @@ import (
 	"github.com/shuaidd/wecom-core/services/ip"
 	"github.com/shuaidd/wecom-core/services/journal"
 	"github.com/shuaidd/wecom-core/services/kf"
+	"github.com/shuaidd/wecom-core/services/living"
 	"github.com/shuaidd/wecom-core/services/media"
 	"github.com/shuaidd/wecom-core/services/meeting"
 	"github.com/shuaidd/wecom-core/services/meetingroom"
@@ -122,6 +123,8 @@ type Client struct {
 	MiniAppPay *miniapppay.Service
 	// Journal 汇报服务
 	Journal *journal.Service
+	// Living 直播服务
+	Living *living.Service
 
 	// 内部组件(不对外暴露)
 	config       *config.Config
@@ -230,6 +233,7 @@ func New(opts ...config.Option) (*Client, error) {
 		HR:              hr.NewService(httpClient),
 		MiniAppPay:      miniapppay.NewService(httpClient),
 		Journal:         journal.NewService(httpClient),
+		Living:          living.NewService(httpClient),
 	}
 
 	return c, nil
