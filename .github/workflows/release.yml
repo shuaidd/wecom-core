@@ -1,0 +1,51 @@
+# 推送 v* 标签时: 跑完整检查(gofmt/vet/build/test), 全部通过后
+# 自动创建 GitHub Release, Release 说明取自 tag 的附带信息
+# (annotated tag 的 -m 内容, 即打版时写好的发布说明)
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.23'
+
+      - name: Verify gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "以下文件未通过 gofmt 格式化:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
+        run: go build -v ./...
+
+      # tests/ 集成测试在无凭证环境自动整包跳过(tests/main_test.go)
+      - name: Test
+        run: go test ./...
+
+      - name: Extract release notes from tag message
+        run: git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > release_notes.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release_notes.md --verify-tag
