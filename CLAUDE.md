@@ -196,12 +196,12 @@ Default is in-memory cache (`internal/auth/memory_cache.go`) suitable for single
 
 ## Current Implementation Status (Updated 2026-12)
 
-Completed (29 service modules, all registered in wecom.go):
+Completed (30 service modules, all registered in wecom.go):
 Core framework (client, auth, retry, errors), Contact, OAuth, QRCode, IP, UpDown,
 CorpGroup, Security, Agent, Media, Invoice, ExternalContact, KF, Email, Wedoc,
 Meeting, MeetingRoom, ReserveMeeting, Webinar, Message (send/recall/appchat/
 template_card/school_notice), Calendar, Checkin, Approval, ExternalPay, HR,
-MiniAppPay, Journal, Wedrive, Living
+MiniAppPay, Journal, Wedrive, Living, Todo
 
 未接入 Client 的独立模块:
 - `services/callback`（回调解析,包级函数 ParseByEvent 等）

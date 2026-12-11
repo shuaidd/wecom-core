@@ -71,3 +71,22 @@ type GetBatchResultResponse struct {
 	Percentage int         `json:"percentage"`
 	Result     interface{} `json:"result,omitempty"`
 }
+
+// OpenUserIDToUserIDRequest open_userid转换userid请求
+// 将智能机器人获取的密文open_userid转换为明文userid
+type OpenUserIDToUserIDRequest struct {
+	OpenUserIDList []string `json:"open_userid_list"` // 企业主体下加密的userid列表，最多不超过1000个
+}
+
+// OpenUserIDMapping open_userid与userid的映射结果
+type OpenUserIDMapping struct {
+	OpenUserID string `json:"open_userid"` // 转换成功的open_userid
+	UserID     string `json:"userid"`      // 转换成功的open_userid对应的userid
+}
+
+// OpenUserIDToUserIDResponse open_userid转换userid响应
+type OpenUserIDToUserIDResponse struct {
+	common.Response
+	UserIDList            []OpenUserIDMapping `json:"userid_list"`              // 转换成功的映射结果
+	InvalidOpenUserIDList []string            `json:"invalid_open_userid_list"` // 不合法的open_userid列表，传入已是明文的userid时也在该列表返回
+}

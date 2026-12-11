@@ -23,6 +23,19 @@ type AddRecord struct {
 	Values map[string]interface{} `json:"values"` // key为字段标题或ID, value为单元格值
 }
 
+// CellAttachmentValue 智能表格「文件」类型字段的单元格值
+// 用于 AddRecords/UpdateRecords 的 Values，传入时以 []CellAttachmentValue 形式填充；
+// 本地文件先通过 FileUpload 上传获取 file_url
+type CellAttachmentValue struct {
+	Name     string `json:"name"`                // 文件名
+	Size     int64  `json:"size"`                // 文件大小
+	FileExt  string `json:"file_ext,omitempty"`  // 文件扩展名：收集表FORM、文档DOC、表格SHEET、幻灯片SLIDE、思维导图MIND、流程图FLOWCHART、智能表SMARTSHEET等，文件夹为空
+	FileID   string `json:"file_id,omitempty"`   // 文件ID
+	FileURL  string `json:"file_url,omitempty"`  // 文件url，本地文件通过上传文档文件接口获得，微盘文件通过获取分享链接获得
+	FileType string `json:"file_type,omitempty"` // 文件类型：文件夹Folder、微盘文件Wedrive、收集表30、文档50、表格51、幻灯片52、思维导图54、流程图55、智能表70
+	DocType  int    `json:"doc_type,omitempty"`  // 用于区分文件夹和文件：1-文件夹；2-文件
+}
+
 // CommonRecord 通用记录
 type CommonRecord struct {
 	RecordID string                 `json:"record_id"`

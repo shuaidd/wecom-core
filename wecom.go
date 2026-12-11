@@ -36,6 +36,7 @@ import (
 	"github.com/shuaidd/wecom-core/services/qrcode"
 	"github.com/shuaidd/wecom-core/services/reserve_meeting"
 	"github.com/shuaidd/wecom-core/services/security"
+	"github.com/shuaidd/wecom-core/services/todo"
 	"github.com/shuaidd/wecom-core/services/updown"
 	"github.com/shuaidd/wecom-core/services/webinar"
 	"github.com/shuaidd/wecom-core/services/wedoc"
@@ -125,6 +126,8 @@ type Client struct {
 	Journal *journal.Service
 	// Living 直播服务
 	Living *living.Service
+	// Todo 待办服务
+	Todo *todo.Service
 
 	// 内部组件(不对外暴露)
 	config       *config.Config
@@ -234,6 +237,7 @@ func New(opts ...config.Option) (*Client, error) {
 		MiniAppPay:      miniapppay.NewService(httpClient),
 		Journal:         journal.NewService(httpClient),
 		Living:          living.NewService(httpClient),
+		Todo:            todo.NewService(httpClient),
 	}
 
 	return c, nil

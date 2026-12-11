@@ -8,10 +8,11 @@ import (
 )
 
 const (
-	batchGetresultURL    = "/cgi-bin/batch/getresult"
-	batchReplacepartyURL = "/cgi-bin/batch/replaceparty"
-	batchReplaceuserURL  = "/cgi-bin/batch/replaceuser"
-	batchSyncuserURL     = "/cgi-bin/batch/syncuser"
+	batchGetresultURL          = "/cgi-bin/batch/getresult"
+	batchReplacepartyURL       = "/cgi-bin/batch/replaceparty"
+	batchReplaceuserURL        = "/cgi-bin/batch/replaceuser"
+	batchSyncuserURL           = "/cgi-bin/batch/syncuser"
+	batchOpenuseridToUseridURL = "/cgi-bin/batch/openuserid_to_userid"
 )
 
 // SyncUsers 增量更新成员
@@ -53,4 +54,11 @@ func (s *Service) GetBatchResult(ctx context.Context, jobID string) (*contact.Ge
 	query := client.BuildQuery("jobid", jobID)
 
 	return client.GetAndUnmarshal[contact.GetBatchResultResponse](s.client, ctx, batchGetresultURL, query)
+}
+
+// OpenUserIDToUserID 将密文open_userid转换为明文userid
+// 需要使用自建应用的access_token，成员需要在access_token所对应应用的可见范围内
+// 文档: https://developer.work.weixin.qq.com/document/path/61328
+func (s *Service) OpenUserIDToUserID(ctx context.Context, req *contact.OpenUserIDToUserIDRequest) (*contact.OpenUserIDToUserIDResponse, error) {
+	return client.PostAndUnmarshal[contact.OpenUserIDToUserIDResponse](s.client, ctx, batchOpenuseridToUseridURL, req)
 }
