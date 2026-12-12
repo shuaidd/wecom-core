@@ -177,14 +177,15 @@ func (s *Service) SetSpaceSetting(ctx context.Context, req *wedrive.SpaceSetting
 }
 
 // AddSpaceMembers 在空间中新增成员/部门
-func (s *Service) AddSpaceMembers(ctx context.Context, req *wedrive.SpaceCreateRequest) (*wedrive.SpaceCreateResponse, error) {
-	// space_acl_add shares the same request structure as space create's auth_info
-	return client.PostAndUnmarshal[wedrive.SpaceCreateResponse](s.client, ctx, wedriveSpaceAclAddURL, req)
+//
+// auth 可选值: 1:仅下载 7:应用空间管理员(连同已设置的管理员, 最多可指定三个, 不支持设置部门)
+func (s *Service) AddSpaceMembers(ctx context.Context, req *wedrive.SpaceACLAddRequest) error {
+	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, wedriveSpaceAclAddURL, req)
+	return err
 }
 
 // RemoveSpaceMembers 在空间中移除成员/部门
-func (s *Service) RemoveSpaceMembers(ctx context.Context, req *wedrive.SpaceInfoRequest) error {
-	// use space_acl_del endpoint payload; here using a generic request type from types if needed
+func (s *Service) RemoveSpaceMembers(ctx context.Context, req *wedrive.SpaceACLDelRequest) error {
 	_, err := client.PostAndUnmarshal[common.Response](s.client, ctx, wedriveSpaceAclDelURL, req)
 	return err
 }

@@ -91,13 +91,13 @@ func initByProxy() {
 
 func initByDirect() {
 	corpID := os.Getenv("CORP_ID")
-	addressBookSecret := os.Getenv("ADDRESS_BOOK_SECRET")
+	// addressBookSecret := os.Getenv("ADDRESS_BOOK_SECRET")
 	bossZSSecret := os.Getenv("BOSS_ZS_SECRET")
 
 	wecom.MustInit(
 		config.WithCorpID(corpID),
 		config.WithAgent("bosszs", 1000050, bossZSSecret, "boss助手"),
-		config.WithAgent("addressBook", 1, addressBookSecret, "通讯录助手"),
+		// config.WithAgent("addressBook", 1, addressBookSecret, "通讯录助手"),
 		config.WithCache(&NoCache{}),
 		config.WithLogger(logger.NewStdLogger()),
 		config.WithTimeout(20*time.Second),

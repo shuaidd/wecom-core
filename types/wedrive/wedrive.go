@@ -124,11 +124,16 @@ type FileListRequest struct {
 	Limit    uint32 `json:"limit,omitempty"`
 }
 
+// FileInfoList 文件列表包装结构, 微盘接口返回格式为 {"file_list":{"item":[...]}}
+type FileInfoList struct {
+	Item []FileInfo `json:"item,omitempty"`
+}
+
 type FileListResponse struct {
 	common.Response
-	HasMore   bool       `json:"has_more,omitempty"`
-	NextStart uint32     `json:"next_start,omitempty"`
-	FileList  []FileInfo `json:"file_list,omitempty"`
+	HasMore   bool          `json:"has_more,omitempty"`
+	NextStart uint32        `json:"next_start,omitempty"`
+	FileList  *FileInfoList `json:"file_list,omitempty"`
 }
 
 type FileDeleteRequest struct {
@@ -147,7 +152,7 @@ type FileMoveRequest struct {
 
 type FileMoveResponse struct {
 	common.Response
-	FileList []FileInfo `json:"file_list,omitempty"`
+	FileList *FileInfoList `json:"file_list,omitempty"`
 }
 
 type FileRenameRequest struct {
@@ -262,9 +267,17 @@ type SpaceInfoRequest struct {
 	SpaceID string `json:"spaceid"`
 }
 
+// SpaceAuthList 空间成员列表
+type SpaceAuthList struct {
+	AuthInfo   []AuthInfo `json:"auth_info,omitempty"`   // 空间成员信息
+	QuitUserID []string   `json:"quit_userid,omitempty"` // 空间无权限成员userid
+}
+
 type SpaceInfo struct {
-	SpaceID   string `json:"spaceid,omitempty"`
-	SpaceName string `json:"space_name,omitempty"`
+	SpaceID      string         `json:"spaceid,omitempty"`
+	SpaceName    string         `json:"space_name,omitempty"`
+	AuthList     *SpaceAuthList `json:"auth_list,omitempty"`      // 空间成员列表
+	SpaceSubType uint32         `json:"space_sub_type,omitempty"` // 空间类型 0:普通
 }
 
 type SpaceInfoResponse struct {
@@ -303,4 +316,22 @@ type SpaceRenameRequest struct {
 
 type SpaceDismissRequest struct {
 	SpaceID string `json:"spaceid"`
+}
+
+// ==================== 本地文件分块上传 (SDK 封装) ====================
+
+// LocalFileUploadRequest 本地文件分块上传请求 (SDK 封装类型, 非企微接口报文),
+// 配合 Service.UploadFileFromPath 使用, SDK 自动完成分块累积 sha1 计算与
+// file_upload_init / file_upload_part / file_upload_finish 全流程。
+type LocalFileUploadRequest struct {
+	// SpaceID 空间spaceid
+	SpaceID string
+	// FatherID 父目录fileid, 根目录时为空间spaceid; 为空时默认上传到空间根目录
+	FatherID string
+	// FilePath 本地文件路径
+	FilePath string
+	// FileName 上传后的文件名, 为空时取文件路径的基名
+	FileName string
+	// SkipPushCard 文件创建完成时是否推送企业微信卡片, 默认 false 推送
+	SkipPushCard bool
 }
